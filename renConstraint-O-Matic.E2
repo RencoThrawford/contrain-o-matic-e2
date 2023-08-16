@@ -1,5 +1,6 @@
 @name renConstraint-O-Matic
 @persist [VERSION]:string [COMMANDS MANUAL]:table # Misc Global
+@model models/props_lab/reciever01a.mdl
 @trigger none
 runOnKeys(owner(), 1)
 #[
