@@ -83,7 +83,7 @@ if(first())
     MANUAL["res",string] = "Resets the E2. Use in case of extreme breakage."
     MANUAL["ver",string] = "Prints the E2's version into chat, as well as credits and a hash into the console."
     #// SELECTION \\#
-    MANUAL["sel",string] = "Allows you to select/deselect props in the provided group. Provide no group to stop selecting. [sel <GROUP>]"
+    MANUAL["sel",string] = "Allows you to select/deselect props in the provided group. Use the 'E' key to select/deselect Entities. Provide no Group to stop selecting. [sel <GROUP>]"
 
     #//COMMANDS\\#
     COMMANDS = table()
