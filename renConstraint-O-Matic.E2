@@ -21,4 +21,22 @@ if (duped()|dupefinished()) {reset()}
 
 if(first())
 {
+    #///// FUNCTIONS \\\\\#
+    #[Hints the Owner of the E2.
+    Inputs:
+        Message [STRING] - Message that will be hinted to the owner of the E2.
+    ]#
+    function void ownerNotify(Message:string) {hint("[renConstraint-O-Matic] "+Message,5.5)}
+
+    #[Prints to the chat of the E2's Owner.
+    Inputs:
+        Message [STRING] - Message that will be printed to the owner of the E2.
+    ]#
+    function void ownerTell(Message:string) {print("[renConstraint-O-Matic] "+Message)}
+
+    #[Prints a message to the E2 Owner's console.
+    Input:
+        Message [STRING] - Message that will be printed to the E2 Owner's console.
+    ]#
+    function void ownerBug(Message:string) {print("[renConstraint-O-Matic] "+Message)}
 }
