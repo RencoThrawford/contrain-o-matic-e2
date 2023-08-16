@@ -39,7 +39,7 @@ if(first())
     Input:
         Message [STRING] - Message that will be printed to the E2 Owner's console.
     ]#
-    function void ownerBug(Message:string) {print("[renConstraint-O-Matic] "+Message)}
+    function void ownerBug(Message:string) {print(_HUD_PRINTCONSOLE,"[renConstraint-O-Matic] "+Message)}
 
 
     #///// FINALIZE \\\\\#
