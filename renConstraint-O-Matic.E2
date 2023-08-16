@@ -47,10 +47,11 @@ if(first())
     MANUAL = table()
     MANUAL["hel",string] = "Prints out all available chat commands."
     MANUAL["man",string] = "Prints out useful information about a command. [man <COMMAND>]"
+    MANUAL["res",string] = "Resets the E2. Use in case of extreme breakage."
     MANUAL["ver",string] = "Prints the E2's version into chat, as well as credits and a hash into the console."
 
     #//COMMANDS\\#
-    COMMANDS = array("hel", "man", "ver")
+    COMMANDS = array("hel", "man", "res," "ver")
 
 
     #///// FINALIZE \\\\\#
@@ -85,6 +86,12 @@ event chat(Chatter:entity, Message:string, _:number)
                 case "man",
                     if(MANUAL:exists(Args[1,string])) {ownerTell(Args[1,string]+MANUAL[Args[1,string],string])}
                     else{ownerTell("No Manual Entry found for: "+Args[1,string]+", please use hel for a list of commands.")}
+                break
+
+                case "reset",
+                case "res"
+                    ownerNotify("Restting.")
+                    reset()
                 break
 
                 case "version",
