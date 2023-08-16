@@ -87,8 +87,8 @@ if(first())
 
     #//COMMANDS\\#
     COMMANDS = table()
-    COMMANDS["Basic",array] = array("Basic: ","hel", "man", "res", "ver")
-    COMMANDS["Select",array] = array("Selection: ","sel")
+    COMMANDS["Basic",array] = array("Basic: ", "hel", "man", "res", "ver")
+    COMMANDS["Select",array] = array("Selection: ", "sel")
 
     #// MISC \\#
     Selecting = ""
