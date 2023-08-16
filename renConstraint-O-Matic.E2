@@ -1,4 +1,5 @@
 @name renConstraint-O-Matic
+@persist [VERSION]:string # Misc Global
 @trigger none
 runOnKeys(owner(), 1)
 #[
@@ -39,4 +40,10 @@ if(first())
         Message [STRING] - Message that will be printed to the E2 Owner's console.
     ]#
     function void ownerBug(Message:string) {print("[renConstraint-O-Matic] "+Message)}
+
+
+    #///// FINALIZE \\\\\#
+    #// VERSION \\#
+    VERSION = "V0"
+    setName("renConstraint-O-Matic "+VERSION)
 }
