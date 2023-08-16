@@ -56,10 +56,11 @@ event chat(Chatter:entity, Message:string, _:number)
     if (Chatter == owner())
     {
         local Split = Message:lower():explode(" ")
+        local Command = Split[2,string]
 
-        if(Split:string(1) == "auto")
+        if(Split[1,string] == "auto")
         {
-            switch(Split:string(2))
+            switch(Command)
             {
                 case "version",
                 case "ver",
@@ -68,7 +69,7 @@ event chat(Chatter:entity, Message:string, _:number)
                 break
 
                 default,
-                    ownerNotify("Command: "+Split:string(2)+" not found, please use hel for a list of commands.")
+                    ownerNotify("Command: "+Command+" not found, please use hel for a list of commands.")
                 break
             }
         }
