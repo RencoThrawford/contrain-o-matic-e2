@@ -96,7 +96,7 @@ event chat(Chatter:entity, Message:string, _:number)
                 # Prints out Command usage for provided Command.
                 case "manual",
                 case "man",
-                    if(MANUAL:exists(Args[1,string])) {ownerTell(Args[1,string]+MANUAL[Args[1,string],string])}
+                    if(MANUAL:exists(Args[1,string])) {ownerTell("{"+Args[1,string]+"} "+MANUAL[Args[1,string],string])}
                     else{ownerTell("No Manual Entry found for: "+Args[1,string]+", please use hel for a list of commands.")}
                 break
 
