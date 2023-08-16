@@ -47,3 +47,27 @@ if(first())
     VERSION = "V0"
     setName("renConstraint-O-Matic "+VERSION)
 }
+
+
+
+#///// CHAT COMMANDS \\\\\#
+elseif(chatClk(owner()))
+{
+    local Split = owner():lastSaid():lower():explode(" ")
+
+    if(Split:string(1) == "auto")
+    {
+        switch(Split:string(2))
+        {
+            case "version",
+            case "ver",
+                ownerNotify(VERSION)
+                ownerBug(VERSION+" By: Renco, Red, Fizzle; "+hashNoComments()+".")
+            break
+
+            default,
+                ownerNotify("Command: "+Split:string(2)+" not found, please use hel for a list of commands.")
+            break
+        }
+    }
+}
