@@ -3,7 +3,6 @@
 @persist [Selecting]:string [Selections]:table # Selections
 @model models/props_lab/reciever01a.mdl
 @trigger none
-runOnKeys(owner(), 1)
 #[
 E2 By:
     Renco - Nearly Everyting
