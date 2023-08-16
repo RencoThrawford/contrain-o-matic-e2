@@ -78,6 +78,8 @@ event chat(Chatter:entity, Message:string, _:number)
 
         if(Split[1,string] == "auto")
         {
+            hideChat(1)
+            
             switch(Command)
             {
                 #// BASIC\\#
@@ -98,7 +100,6 @@ event chat(Chatter:entity, Message:string, _:number)
                 case "reset",
                 case "res",
                     ownerNotify("Restting.")
-                    hideChat(1)
                     reset()
                 break
 
@@ -113,8 +114,6 @@ event chat(Chatter:entity, Message:string, _:number)
                     ownerNotify("Command: "+Command+" not found, please use hel for a list of commands.")
                 break
             }
-
-            hideChat(1)
         }
     }
 }
