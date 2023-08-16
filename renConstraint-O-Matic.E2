@@ -65,7 +65,7 @@ event chat(Chatter:entity, Message:string, _:number)
         local Command = Split[2,string]
         local Args = Split:clone()
         # Strips the Token and Command from the array so you can use as many Arguments as you want!
-        for(I=1, 2) {Args:removeString(1)}
+        for(_=1, 2) {Args:removeString(1)}
 
         if(Split[1,string] == "auto")
         {
