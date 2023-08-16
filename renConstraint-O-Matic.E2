@@ -1,6 +1,6 @@
 @name renConstraint-O-Matic
 @persist [VERSION]:string [COMMANDS MANUAL]:table # Misc Global
-@persist [Selecting]:string
+@persist [Selecting]:string [Selections]:table # Selections
 @model models/props_lab/reciever01a.mdl
 @trigger none
 runOnKeys(owner(), 1)
@@ -88,6 +88,9 @@ if(first())
     COMMANDS = table()
     COMMANDS["Basic",array] = array("Basic: ","hel", "man", "res", "ver")
     COMMANDS["Select",array] = array("Selection: ","sel")
+
+    #// MISC \\#
+    Selections = table()
 
 
     #///// FINALIZE \\\\\#
