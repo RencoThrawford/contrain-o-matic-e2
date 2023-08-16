@@ -28,6 +28,7 @@ if (duped()|dupefinished()) {reset()}
 if(first())
 {
     #///// FUNCTIONS \\\\\#
+    #// FEEDBACK \\#
     #[Hints the Owner of the E2.
     Inputs:
         Message [STRING] - Message that will be hinted to the owner of the E2.
@@ -46,6 +47,30 @@ if(first())
     ]#
     function void ownerBug(Message:string) {print(_HUD_PRINTCONSOLE,"[renConstraint-O-Matic] "+Message)}
 
+    #// HIGHLIGHTING \\#
+    #[Creates/deletes a Highlight for the specified Prop.
+    Inputs:
+        Prop  [ENTITY]  - The Prop we will be creating/deleting a Highlight for.
+        Color [VECTOR4] - The color of the Highlight.
+        Add   [NUMBER]  - Creating (1) or Deleting (0) a Highlight.
+    ]#
+    function void highlightProp(Prop:entity,Color:vector4,Add:number)
+    {
+        local EID = Prop:id()
+        if(Add) {holoCreate(EID,Prop:pos(),vec(1.5),Prop:angles(),Color,Prop:model())}
+        else{holoDelete(EID)}
+    }
+
+    #[Create/deletes Highlights for an array of props.
+    Inputs:
+        Props [ARRAY]   - The array of Props we will be creating/deleting a Highlight for.
+        Color [VECTOR4] - The color of the Highlights.
+        Add   [NUMBER]  - Creating (1) or Deleting (0) a Highlight.
+    ]#
+    function void highlightProps(Props:array,Color:vector4,Add:number)
+    {
+        foreach(_, Prop:entity = Props) {highlightProp(Prop, Color, Add)}
+    }
 
     #///// INIT VARIABLES \\\\\#
     #// MANUAL \\#
