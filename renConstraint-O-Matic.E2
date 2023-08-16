@@ -98,6 +98,7 @@ event chat(Chatter:entity, Message:string, _:number)
                 case "reset",
                 case "res",
                     ownerNotify("Restting.")
+                    hideChat(1)
                     reset()
                 break
 
