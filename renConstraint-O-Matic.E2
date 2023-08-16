@@ -1,5 +1,5 @@
 @name renConstraint-O-Matic
-@persist [COMMANDS]:array [VERSION]:string [MANUAL]:table # Misc Global
+@persist [VERSION]:string [COMMANDS MANUAL]:table # Misc Global
 @trigger none
 runOnKeys(owner(), 1)
 #[
@@ -14,6 +14,8 @@ V0 (2023-08-16):
     Initial Development
 V1 (2023-08-16):
     Added very basic chat commands: help, manual, reset, and version.
+V2 (2023-08-16):
+    Revise help command output to handle large amounts of commands better.
 
 
 ///// USAGE \\\\\
@@ -54,7 +56,8 @@ if(first())
     MANUAL["ver",string] = "Prints the E2's version into chat, as well as credits and a hash into the console."
 
     #//COMMANDS\\#
-    COMMANDS = array("hel", "man", "res", "ver")
+    COMMANDS = table()
+    COMMANDS["Basic",array] = array("Basic: ","hel", "man", "res", "ver")
 
 
     #///// FINALIZE \\\\\#
@@ -79,14 +82,15 @@ event chat(Chatter:entity, Message:string, _:number)
         if(Split[1,string] == "auto")
         {
             hideChat(1)
-            
+
             switch(Command)
             {
                 #// BASIC\\#
                 # Prints out all available Commands.
                 case "help",
                 case "hel",
-                    ownerTell("Commands: "+COMMANDS:concat(" "))
+                    ownerTell("Available commands: ")
+                    foreach(_, H:array = COMMANDS) {ownerTell(H:concat(" "))}
                 break
 
                 # Prints out Command usage for provided Command.
