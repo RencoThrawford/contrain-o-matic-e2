@@ -1,5 +1,6 @@
 @name renConstraint-O-Matic
 @persist [VERSION]:string [COMMANDS MANUAL]:table # Misc Global
+@persist [Selecting]:string
 @model models/props_lab/reciever01a.mdl
 @trigger none
 runOnKeys(owner(), 1)
@@ -80,10 +81,13 @@ if(first())
     MANUAL["man",string] = "Prints out useful information about a command. [man <COMMAND>]"
     MANUAL["res",string] = "Resets the E2. Use in case of extreme breakage."
     MANUAL["ver",string] = "Prints the E2's version into chat, as well as credits and a hash into the console."
+    #// SELECTION \\#
+    MANUAL["sel",string] = "Allows you to select/deselect props in the provided group. Provide no group to stop selecting. [sel <GROUP>]"
 
     #//COMMANDS\\#
     COMMANDS = table()
     COMMANDS["Basic",array] = array("Basic: ","hel", "man", "res", "ver")
+    COMMANDS["Select",array] = array("Selection: ","sel")
 
 
     #///// FINALIZE \\\\\#
@@ -138,6 +142,13 @@ event chat(Chatter:entity, Message:string, _:number)
                 case "ver",
                     ownerNotify(VERSION)
                     ownerBug(VERSION+" By: Renco, Red, Fizzles; "+hashNoComments()+".")
+                break
+
+                #// SELECTION \\#
+                case "select",
+                case "sel",
+                    if(Args:exists(1)) {ownerNotify("Adding/Removing selections for group: "+Args[1,string]+".") Selecting = Args[1,string]}
+                    else {ownerNotify("Selection stopped.") Selecting = ""}
                 break
 
                 default,
