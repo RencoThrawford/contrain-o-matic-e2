@@ -65,7 +65,7 @@ event chat(Chatter:entity, Message:string, _:number)
                 case "version",
                 case "ver",
                     ownerNotify(VERSION)
-                    ownerBug(VERSION+" By: Renco, Red, Fizzle; "+hashNoComments()+".")
+                    ownerBug(VERSION+" By: Renco, Red, Fizzles; "+hashNoComments()+".")
                 break
 
                 default,
