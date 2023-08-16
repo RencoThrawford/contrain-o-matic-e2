@@ -1,0 +1,24 @@
+@name renConstraint-O-Matic
+@trigger none
+runOnKeys(owner(), 1)
+#[
+E2 By:
+    Renco - Nearly Everyting
+    Red - Original Concept
+    Fizzles - Name, Alpha Tester
+
+
+///// VERSION LOG \\\\\
+V0 (2023-08-16):
+    Initial Development
+
+
+///// USAGE \\\\\
+]#
+
+#///// INIT \\\\\#
+if (duped()|dupefinished()) {reset()}
+
+if(first())
+{
+}
