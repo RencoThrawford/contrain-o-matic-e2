@@ -1,5 +1,5 @@
 @name renConstraint-O-Matic
-@persist [VERSION]:string [MANUAL]:table # Misc Global
+@persist [COMMANDS]:array [VERSION]:string [MANUAL]:table # Misc Global
 @trigger none
 runOnKeys(owner(), 1)
 #[
@@ -45,8 +45,13 @@ if(first())
     #///// INIT VARIABLES \\\\\#
     #// MANUAL \\#
     MANUAL = table()
+    MANUAL["hel",string] = "Prints out all available chat commands."
     MANUAL["ver",string] = "Prints the E2's version into chat, as well as credits and a hash into the console."
     MANUAL["man",string] = "Prints out useful information about a command. [man <COMMAND>]"
+
+    #//COMMANDS\\#
+    COMMANDS = array("hel", "man", "ver")
+
 
     #///// FINALIZE \\\\\#
     #// VERSION \\#
@@ -71,6 +76,11 @@ event chat(Chatter:entity, Message:string, _:number)
         {
             switch(Command)
             {
+                case "help",
+                case "hel",
+                    ownerTell("Commands: "+COMMANDS:concat(" "))
+                break
+
                 case "manual",
                 case "man",
                     if(MANUAL:exists(Args[1,string])) {ownerTell(Args[1,string]+MANUAL[Args[1,string],string])}
