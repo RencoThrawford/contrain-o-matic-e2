@@ -72,6 +72,8 @@ event chat(Chatter:entity, Message:string, _:number)
                     ownerNotify("Command: "+Command+" not found, please use hel for a list of commands.")
                 break
             }
+
+            hideChat(1)
         }
     }
 }
