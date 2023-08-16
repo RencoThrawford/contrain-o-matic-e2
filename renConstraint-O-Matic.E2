@@ -179,12 +179,14 @@ event chat(Chatter:entity, Message:string, _:number)
                 break
 
                 #// SELECTION \\#
+                # Clears the specified group.
                 case "clear",
                 case "clr",
                     if(Args:exists(1)) {highlightProps(Selections[Args[1,string],array],vec4(0),0) Selections:unset(Args[1,string]) ownerNotify("Cleared: "+Args[1,string]+"!")}
                     else {ownerNotify("Please specify a Group to clear!")}
                 break
 
+                # Adds/removes Entities to the specified group.
                 case "select",
                 case "sel",
                     if(Args:exists(1))
