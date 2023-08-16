@@ -1,5 +1,5 @@
 @name renConstraint-O-Matic
-@persist [VERSION]:string # Misc Global
+@persist [VERSION]:string [MANUAL]:table # Misc Global
 @trigger none
 runOnKeys(owner(), 1)
 #[
@@ -42,6 +42,12 @@ if(first())
     function void ownerBug(Message:string) {print(_HUD_PRINTCONSOLE,"[renConstraint-O-Matic] "+Message)}
 
 
+    #///// INIT VARIABLES \\\\\#
+    #// MANUAL \\#
+    MANUAL = table()
+    MANUAL["ver",string] = "Prints the E2's version into chat, as well as credits and a hash into the console."
+    MANUAL["man",string] = "Prints out useful information about a command. [man <COMMAND>]"
+
     #///// FINALIZE \\\\\#
     #// VERSION \\#
     VERSION = "V0"
@@ -57,6 +63,8 @@ event chat(Chatter:entity, Message:string, _:number)
     {
         local Split = Message:lower():explode(" ")
         local Command = Split[2,string]
+        local Args = Split:clone()
+        for(I=1, 2) {Args:remove(I)}
 
         if(Split[1,string] == "auto")
         {
@@ -66,6 +74,12 @@ event chat(Chatter:entity, Message:string, _:number)
                 case "ver",
                     ownerNotify(VERSION)
                     ownerBug(VERSION+" By: Renco, Red, Fizzles; "+hashNoComments()+".")
+                break
+
+                case "manual",
+                case "man",
+                    if(MANUAL:exists(Args[1,string])) {ownerTell(Args[1,string]+MANUAL[Args[1,string],string])}
+                    else{ownerTell("No Manual Entry found for: "+Args[1,string]+", please use hel for a list of commands.")}
                 break
 
                 default,
