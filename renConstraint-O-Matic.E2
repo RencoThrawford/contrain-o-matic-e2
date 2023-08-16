@@ -46,8 +46,8 @@ if(first())
     #// MANUAL \\#
     MANUAL = table()
     MANUAL["hel",string] = "Prints out all available chat commands."
-    MANUAL["ver",string] = "Prints the E2's version into chat, as well as credits and a hash into the console."
     MANUAL["man",string] = "Prints out useful information about a command. [man <COMMAND>]"
+    MANUAL["ver",string] = "Prints the E2's version into chat, as well as credits and a hash into the console."
 
     #//COMMANDS\\#
     COMMANDS = array("hel", "man", "ver")
