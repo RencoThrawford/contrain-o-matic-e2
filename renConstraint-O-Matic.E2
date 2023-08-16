@@ -90,6 +90,7 @@ if(first())
     COMMANDS["Select",array] = array("Selection: ","sel")
 
     #// MISC \\#
+    Selecting = ""
     Selections = table()
 
 
@@ -99,6 +100,33 @@ if(first())
     setName("renConstraint-O-Matic "+VERSION)
 }
 
+
+#///// KEY COMMANDS \\\\\#
+event keyPressed(Keyer:entity, Key:string, Pressed:number, _:string)
+{
+    if (Keyer == owner() & !owner():isTyping() & !owner():inVehicle())
+    {
+        switch(Key)
+        {
+            case "e",
+                if(Pressed & Selecting:length())
+                {
+                    local SelEntity = owner():aimEntity()
+                    local SelID = SelEntity:id()
+                    local Group = Selections[Selecting,array]
+
+                    if(SelEntity:isValid())
+                    {
+                        local Add = 1
+                        if(Group:exists(SelID)) {Group:unset(SelID) Add = 0 ownerNotify("Removed entity: "+SelID+" from Group: "+Selecting)}
+                        else{Group:insertEntity(SelID, SelEntity) ownerNotify("Added entity: "+SelID+" to Group: "+Selecting)}
+                        highlightProp(SelEntity, vec4(200), Add)
+                    }
+                }
+            break
+        }
+    }
+}
 
 
 #///// CHAT COMMANDS \\\\\#
@@ -150,7 +178,12 @@ event chat(Chatter:entity, Message:string, _:number)
                 #// SELECTION \\#
                 case "select",
                 case "sel",
-                    if(Args:exists(1)) {ownerNotify("Adding/Removing selections for group: "+Args[1,string]+".") Selecting = Args[1,string]}
+                    if(Args:exists(1))
+                    {
+                        ownerNotify("Adding/Removing selections for group: "+Args[1,string]+".")
+                        Selecting = Args[1,string]
+                        if(!Selections:exists(Selecting)) {Selections[Selecting,array] = array()}
+                    }
                     else {ownerNotify("Selection stopped.") Selecting = ""}
                 break
 
