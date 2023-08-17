@@ -95,11 +95,11 @@ if(first())
 
     #// GROUPS \\#
     GROUPS = table()
-    GROUPS["b",array] = array("Baseplate: Uses largest Entity for use in suspension.", vec4(200, 200, 200, 150))
-    GROUPS["w",array] = array("Wheels: Used for car suspension.", vec4(100, 100, 100, 150))
-    GROUPS["s",array] = array("Slave: Used for car steering.", vec4(50, 50, 50, 150))
-    GROUPS["tl",array] = array("Tank Wheels, Left: Used for tracked suspension.", vec4(200, 100, 100, 150))
-    GROUPS["tr",array] = array("Tank Wheels, Right: Used for tracked suspension.", vec4(100, 200, 100, 150))
+    GROUPS["b",array] = array("[b] Baseplate: Uses largest Entity for use in suspension.", vec4(200, 200, 200, 150))
+    GROUPS["w",array] = array("[w] Wheels: Used for car suspension.", vec4(100, 100, 100, 150))
+    GROUPS["s",array] = array("[s] Slave: Used for car steering.", vec4(50, 50, 50, 150))
+    GROUPS["tl",array] = array("[tl] Tank Wheels, Left: Used for tracked suspension.", vec4(200, 100, 100, 150))
+    GROUPS["tr",array] = array("[tr] Tank Wheels, Right: Used for tracked suspension.", vec4(100, 200, 100, 150))
 
     #// MISC \\#
     Selecting = ""
