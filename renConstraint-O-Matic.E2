@@ -59,7 +59,7 @@ if(first())
     function void highlightProp(Prop:entity,Color:vector4,Add:number)
     {
         local EID = Prop:id()
-        if(Add) {holoCreate(EID,Prop:pos(),vec(1.5),Prop:angles(),Color,Prop:model())}
+        if(Add) {holoCreate(EID,Prop:pos(),vec(1.5),Prop:angles(),Color,Prop:model()) holoParent(EID,Prop) holoDisableShading(EID,1)}
         else{holoDelete(EID)}
     }
 
