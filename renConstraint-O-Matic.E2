@@ -1,6 +1,7 @@
 @name renConstraint-O-Matic
 @persist [VERSION]:string [COMMANDS GROUPS MANUAL]:table # Misc Global
 @persist [Selecting]:string [Selections]:table # Selections
+@persist [ToDo]:table # Constraining
 @model models/props_lab/reciever01a.mdl
 @trigger none
 #[
@@ -75,6 +76,33 @@ if(first())
         foreach(_, Prop:entity = Props) {highlightProp(Prop, Color, Add)}
     }
 
+    #// TO-DO \\#
+    #[Creates a ToDo entry for creating a Ballsocket.
+    Inputs:
+        E1  [ENITTY]  - One of two Entities.
+        LO  [VECTOR]  - Ballsocket local to E2.
+        E2  [ENTITY]  - Two of two Entities.
+        MIN [VECTOR] - Minimum rotation angle.
+        MAX [VECTOR] - Maximum rotation angle.
+        FR  [VECTOR] - Friction!
+        RO  [NUMBER]  - Rotate only.
+    ]#
+    function void tdBallsocket(E1:entity,LO:vector,E2:entity,P1:vector,MIN:vector,MAX:vector,FR:vector,RO:number)
+    {
+        local TD = table()
+        TD["cn",string] = "ballsocket"
+        TD["e1",entity] = E1
+        TD["lo",vector] = LO
+        TD["e2",entity] = E2
+        TD["mi",vector] = MIN
+        TD["ma",vector] = MAX
+        TD["fr",vector] = FR
+        TD["ro",number] = RO
+
+        ToDo:pushTable(TD)
+    }
+
+
     #///// INIT VARIABLES \\\\\#
     #// MANUAL \\#
     MANUAL = table()
@@ -102,6 +130,7 @@ if(first())
     GROUPS["tr",array] = array("[tr] Tank Wheels, Right: Used for tracked suspension.", vec4(100, 200, 100, 150))
 
     #// MISC \\#
+    ToDo = table()
     Selecting = ""
     Selections = table()
 
