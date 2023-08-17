@@ -86,7 +86,7 @@ if(first())
     MANUAL["clr",string] = "Clears the specified group. [clr <GROUP>]"
     MANUAL["sel",string] = "Allows you to select/deselect props in the provided group. Use the 'E' key to select/deselect Entities. Provide no Group to stop selecting. [sel <GROUP>]"
 
-    #//COMMANDS\\#
+    #// COMMANDS \\#
     COMMANDS = table()
     COMMANDS["Basic",array] = array("Basic: ", "hel", "man", "res", "ver")
     COMMANDS["Select",array] = array("Selection: ", "clr", "sel")
