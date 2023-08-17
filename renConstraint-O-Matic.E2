@@ -19,6 +19,7 @@ V2 (2023-08-16):
     Revise help command output to handle large amounts of commands better.
     Added entity selection code, to select, use the sel <GROUP> command, then press 'E' on any entity. To stop selecting, do the same command again without any arguments.
     Added clear command, clears a Group of entities.
+    Added Group definitions and group command. Group command prints out all available Groups.
 
 
 ///// USAGE \\\\\
@@ -107,7 +108,7 @@ if(first())
 
     #///// FINALIZE \\\\\#
     #// VERSION \\#
-    VERSION = "V1"
+    VERSION = "V2"
     setName("renConstraint-O-Matic "+VERSION)
 }
 
