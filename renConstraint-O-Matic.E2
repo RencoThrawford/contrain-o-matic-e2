@@ -128,7 +128,7 @@ event keyPressed(Keyer:entity, Key:string, Pressed:number, _:string)
                         local Col = vec4(200, 0, 0, 200)
                         if(Group:exists(SelID)) {Group:unset(SelID) Add = 0 ownerNotify("Removed entity: "+SelID+" from Group: "+Selecting)}
                         else{Group:insertEntity(SelID, SelEntity) ownerNotify("Added entity: "+SelID+" to Group: "+Selecting)}
-                        if(GROUPS:exists(Selecting)) {Col = GROUPS["Selecting",array][2,vector4]}
+                        if(GROUPS:exists(Selecting)) {Col = GROUPS[Selecting,array][2,vector4]}
                         highlightProp(SelEntity, Col, Add)
                     }
                 }
