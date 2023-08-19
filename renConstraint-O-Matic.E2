@@ -174,15 +174,15 @@ if(first())
     {
         local TD = table()
         TD["cn",string] = "rope"
-        TD["E1",entity] = E1
-        TD["V1",vector] = V1
-        TD["E2",entity] = E2
-        TD["V2",vector] = V2
-        TD["AL",number] = AL
-        TD["WI",number] = WI
-        TD["MA",string] = MA
-        TD["RI",number] = RI
-        TD["CO",vector] = CO
+        TD["e1",entity] = E1
+        TD["v1",vector] = V1
+        TD["e2",entity] = E2
+        TD["v2",vector] = V2
+        TD["al",number] = AL
+        TD["wi",number] = WI
+        TD["ma",string] = MA
+        TD["ri",number] = RI
+        TD["co",vector] = CO
 
         ToDo:pushTable(TD)
     }
@@ -206,7 +206,7 @@ if(first())
         ToDo:pushTable(TD)
     }
 
-    
+
     #///// INIT VARIABLES \\\\\#
     #// MANUAL \\#
     MANUAL = table()
