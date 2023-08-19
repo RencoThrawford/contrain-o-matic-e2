@@ -248,6 +248,7 @@ if(first())
     MANUAL["con",string] = "Begins the constraining process."
     MANUAL["feq",string] = "Sets the frequency of the constraining process. Default: 150. [feq <FREQUENCY>]"
     #// BUILT-IN \\#
+    MANUAL["bwt",string] = "Ballsockets Tank Wheels ([tl], [tr]) to the largest Entity in the Base [b] Group."
     MANUAL["rwb",string] = "Ropes Wheels ([w], [tl], [tr]) to the largest Entity in the base [b] Group."
     MANUAL["wb",string]  = "Welds all of the Entities in group [b] together."
 
@@ -256,7 +257,7 @@ if(first())
     COMMANDS["Basic",array] = array("Basic: ", "hel", "man", "res", "ver")
     COMMANDS["Select",array] = array("Selection: ", "clr", "grp", "sel")
     COMMANDS["Constraining",array] = array("Constraining: ", "con", "feq")
-    COMMANDS["Built-In",array] = array("Built-In: ", "rwb", "wb")
+    COMMANDS["Built-In",array] = array("Built-In: ", "bwt", "rwb", "wb")
 
     #// GROUPS \\#
     GROUPS = table()
@@ -494,6 +495,20 @@ event chat(Chatter:entity, Message:string, _:number)
                 break
 
                 #// BUILT IN SCRIPTS \\#
+                # Ballsockets Tank Wheels ([tl], [tr]) to the largest Entity in the Base [b] Group.
+                case "ballsocketwheeltank",
+                case "bwt",
+                    if(Select["b",array]:count() > 0)
+                    {
+                        local TDE = ToDo:count()
+                        local Base = gGroupLargest(Select["b",array])
+                        foreach(_, W:entity = Select["tl",array]) {tdBallsocket(W,Base:massCenterL(),Base,vec(-180, -0.010, -0.001),vec(180, 0.001, 0.001),vec(0),1)}
+                        foreach(_, W:entity = Select["tr",array]) {tdBallsocket(W,Base:massCenterL(),Base,vec(-180, -0.001, -0.001),vec(180, 0.001, 0.001),vec(0),1)}
+                        ownerNotify("Created: "+(ToDo:count()-TDE)+" ToDo entries!")
+                    }
+                    else{ownerNotify("Plrease select at least one Entity in Group [b].")}
+                break
+
                 # Ropes all of the wheels [w], [tl], [tr] to the largest base prop in [b].
                 case "ropewheelbase",
                 case "rwb",
