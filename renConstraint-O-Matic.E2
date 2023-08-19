@@ -1,7 +1,7 @@
 @name renConstraint-O-Matic
 @persist [VERSION]:string [COMMANDS GROUPS MANUAL]:table # Misc Global
 @persist [Selecting]:string [Selections]:table # Selections
-@persist [ToDo]:table # Constraining
+@persist [ToDoCount ToDoStarted ToDoTotal CONSTRAINT_FREQUENCY]:number [ToDo]:table # Constraining
 @model models/props_lab/reciever01a.mdl
 @trigger none
 #[
@@ -239,12 +239,79 @@ if(first())
     #// MISC \\#
     Selecting = ""
     Selections = table()
+    CONSTRAINT_FREQUENCY = 150
+    ToDoCount=ToDoStarted=ToDoTotal = 0
 
 
     #///// FINALIZE \\\\\#
     #// VERSION \\#
     VERSION = "V2"
     setName("renConstraint-O-Matic "+VERSION)
+}
+
+
+#///// CONSTRAINT LOOP \\\\\#
+elseif(clk("constraint"))
+{
+    if(ToDo:count()) {timer("constraint",CONSTRAINT_FREQUENCY)}
+    else
+    {
+        ownerTell("Done! Took: "+(ToDoStarted-curtime()))
+        if(ToDoCount < ToDoTotal) {ownerNotify("Multple constraints may have failed to create, check console.")}
+        ownerBug("Constraining ended: "+curtime()+", "+ToDoCount+" operations.")
+        ToDoCount=ToDoStarted,ToDoTotal = 0
+
+        local Cur = ToDo:popTable()
+        local Ran = 0
+
+        switch(Cur["cn",string])
+        {
+            case "axis",
+                ownerBug("Creating axis: "+curtime())
+                if(!Ran)
+                {
+                    #ifdef axis(entity,vector,entity,vector,number,vector)
+                        axis(Cur["e1",entity],Cur["v1",vector],Cur["e2",entity],Cur["v2",vector],Cur["fr",number],Cur["la",vector])
+                        Ran = 1
+                    #endif
+                }
+            break
+
+            case "ballsocket",
+                ownerBug("Creating ballsocket: "+curtime())
+                #ifdef ballsocket(entity,vector,entity,vector,vector,vector,number)
+                    ballsocket(Cur["e1",entity],Cur["la",vector],Cur["e2",entity],Cur["mi",vector],Cur["ma",vector],Cur["fr",vector],Cur["ro",number])
+                    Ran = 1
+                #endif
+            break
+
+            case "elastic",
+                ownerBug("Creating elastic: "+curtime())
+                #ifdef hydraulic(number,entity,vector,entity,vector,number,number,number,string,number,number,vector)
+                    hydraulic(ToDoCount,Cur["e1",entity],Cur["v1",vector],Cur["e2",entity],Cur["v2",vector],Cur["co",number],Cur["da",number],Cur["rd",number],Cur["ma",string],Cur["wi",number],Cur["st",number],Cur["cl",vector])
+                    Ran = 1
+                #endif
+            break
+
+            case "rope",
+                ownerBug("Creating rope: "+curtime())
+                #ifdef rope(number,entity,vector,entity,vector,number,number,string,number,vector)
+                    rope(ToDoCount,Cur["e1",entity],Cur["v1",vector],Cur["e2",entity],Cur["v2",vector],Cur["al",number],Cur["wi",number],Cur["ma",string],Cur["ri",number],Cur["co",vector])
+                    Ran = 1
+                #endif
+            break
+
+            case "weld",
+                ownerBug("Creating weld: "+curtime())
+                #ifdef entity:rope(entity,number,number,number)
+                    Cur["e1",entity]:rope(Cur["e2",number],Cur["fl",number],Cur["nc",number])
+                    Ran = 1
+                #endif
+            break
+        }
+
+        if(!Ran) {ownerBug("Failed to make: "+Cur["cn",string])} else{ToDoCount++}
+    }
 }
 
 
