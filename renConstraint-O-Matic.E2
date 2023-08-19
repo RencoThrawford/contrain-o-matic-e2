@@ -187,6 +187,26 @@ if(first())
         ToDo:pushTable(TD)
     }
 
+    #[Creates a ToDo entry for creating a Weld.
+    Inputs:
+        E1 [ENTITY] - One of two Entities.
+        E2 [ENTITY] - Two of two Entites.
+        FL [NUMBER] - Force limit
+        NC [NUMBER] - Nocollide
+    ]#
+    function void tdWeld(E1:entity,E2:entity,FL:number,NC:number)
+    {
+        local TD = table()
+        TD["cn",string] = "weld"
+        TD["e1",entity] = E1
+        TD["e2",entity] = E2
+        TD["fl",number] = FL
+        TD["nc",number] = NC
+
+        ToDo:pushTable(TD)
+    }
+
+    
     #///// INIT VARIABLES \\\\\#
     #// MANUAL \\#
     MANUAL = table()
