@@ -465,7 +465,7 @@ event chat(Chatter:entity, Message:string, _:number)
                 # Welds all of the Entities in the [b] Group to each other.
                 case "weldbase",
                 case "wb",
-                    if(Selections["b",table]:count() > 2)
+                    if(Selections["b",table]:count() >= 2)
                     {
                         foreach(_, W:entity = Selections["b",table])
                         {
