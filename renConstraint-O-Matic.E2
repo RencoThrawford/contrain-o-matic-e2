@@ -21,6 +21,10 @@ V2 (2023-08-16):
     Added entity selection code, to select, use the sel <GROUP> command, then press 'E' on any entity. To stop selecting, do the same command again without any arguments.
     Added clear command, clears a Group of entities.
     Added Group definitions and group command. Group command prints out all available Groups.
+V3 (2023-08-19):
+    Added ToDo helper functions for: axis, ballsocket, elastic, rope, and weld.
+    Added constraint creation loop for creating constraints!
+    Added con command to start the constraining loop!
 
 
 ///// USAGE \\\\\
@@ -222,11 +226,14 @@ if(first())
     MANUAL["clr",string] = "Clears the specified group. [clr <GROUP>]"
     MANUAL["grp",string] = "Prints out all available Groups and their usage into chat."
     MANUAL["sel",string] = "Allows you to select/deselect props in the provided group. Use the 'E' key to select/deselect Entities. Provide no Group to stop selecting. [sel <GROUP>]"
+    #// CONSTRAINING \\#
+    MANUAL["con",string] = "Begins the constraining process."
 
     #// COMMANDS \\#
     COMMANDS = table()
     COMMANDS["Basic",array] = array("Basic: ", "hel", "man", "res", "ver")
     COMMANDS["Select",array] = array("Selection: ", "clr", "grp", "sel")
+    COMMANDS["Constraining",array] = array("Constraining: ", "con")
 
     #// GROUPS \\#
     GROUPS = table()
@@ -417,6 +424,22 @@ event chat(Chatter:entity, Message:string, _:number)
                         if(!Selections:exists(Selecting)) {Selections[Selecting,array] = array()}
                     }
                     else {ownerNotify("Selection stopped.") Selecting = ""}
+                break
+
+                #// CONSTRAINTING \\#
+                # Begins the constraining process.
+                case "constraints",
+                case "constrain",
+                case "con",
+                    if(ToDoStarted) {ownerNotify("Already constraining!")}
+                    elseif(ToDo:count())
+                    {
+                        ToDoStarted = curtime()
+                        ToDoTotal = ToDo:count()
+                        ownerNotify("Beginning constraining.")
+                        ownerBug("Constraining started at: "+ToDoStarted)
+                        timer("constraint",CONSTRAINT_FREQUENCY)
+                    }
                 break
 
                 default,
