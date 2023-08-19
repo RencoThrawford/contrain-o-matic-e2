@@ -248,15 +248,15 @@ if(first())
     MANUAL["con",string] = "Begins the constraining process."
     MANUAL["feq",string] = "Sets the frequency of the constraining process. Default: 150. [feq <FREQUENCY>]"
     #// BUILT-IN \\#
-    MANUAL["wb",string]  = "Welds all of the Entities in group [b] together."
     MANUAL["rwb",string] = "Ropes Wheels ([w], [tl], [tr]) to the largest Entity in the base [b] Group."
+    MANUAL["wb",string]  = "Welds all of the Entities in group [b] together."
 
     #// COMMANDS \\#
     COMMANDS = table()
     COMMANDS["Basic",array] = array("Basic: ", "hel", "man", "res", "ver")
     COMMANDS["Select",array] = array("Selection: ", "clr", "grp", "sel")
     COMMANDS["Constraining",array] = array("Constraining: ", "con", "feq")
-    COMMANDS["Built-In",array] = array("Built-In: ", "wb", "rwb")
+    COMMANDS["Built-In",array] = array("Built-In: ", "rwb", "wb")
 
     #// GROUPS \\#
     GROUPS = table()
@@ -494,25 +494,6 @@ event chat(Chatter:entity, Message:string, _:number)
                 break
 
                 #// BUILT IN SCRIPTS \\#
-                # Welds all of the Entities in the [b] Group to each other.
-                case "weldbase",
-                case "wb",
-                    if(Selections["b",table]:count() >= 2)
-                    {
-                        local TDE = ToDo:count()
-                        foreach(_, W:entity = Select["b",array])
-                        {
-                            foreach(_, W2:entity = Select["b",array])
-                            {
-                                if(W:id() == W2:id()) {continue}
-                                else{tdWeld(W,W2,0,0)}
-                            }
-                        }
-                        ownerNotify("Created: "+(ToDo:count()-TDE)+" ToDo entries!")
-                    }
-                    else{ownerNotify("Please select at least two or more Entities in group [b].")}
-                break
-
                 # Ropes all of the wheels [w], [tl], [tr] to the largest base prop in [b].
                 case "ropewheelbase",
                 case "rwb",
@@ -531,6 +512,25 @@ event chat(Chatter:entity, Message:string, _:number)
                         ownerNotify("Created: "+(ToDo:count()-TDE)+" ToDo entries!")
                     }
                     else{ownerNotify("Please select at leat one Entity in Group [b].")}
+                break
+
+                # Welds all of the Entities in the [b] Group to each other.
+                case "weldbase",
+                case "wb",
+                    if(Selections["b",table]:count() >= 2)
+                    {
+                        local TDE = ToDo:count()
+                        foreach(_, W:entity = Select["b",array])
+                        {
+                            foreach(_, W2:entity = Select["b",array])
+                            {
+                                if(W:id() == W2:id()) {continue}
+                                else{tdWeld(W,W2,0,0)}
+                            }
+                        }
+                        ownerNotify("Created: "+(ToDo:count()-TDE)+" ToDo entries!")
+                    }
+                    else{ownerNotify("Please select at least two or more Entities in group [b].")}
                 break
 
                 default,
