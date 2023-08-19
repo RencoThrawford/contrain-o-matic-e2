@@ -330,10 +330,18 @@ elseif(clk("constraint"))
 
         case "weld",
             ownerBug("Creating weld: "+curtime())
-            #ifdef entity:rope(entity,number,number,number)
-                Cur["e1",entity]:rope(Cur["e2",number],Cur["fl",number],Cur["nc",number])
+            #ifdef entity:weld(entity,number,number)
+                Cur["e1",entity]:weld(Cur["e2",entity],Cur["fl",number],Cur["nc",number])
                 Ran = 1
             #endif
+
+            if(!Ran)
+            {
+                #ifdef weld(entity,entity)
+                    weld(Cur["e1",entity],Cur["e2",entity])
+                    Ran = 1
+                #endif
+            }
         break
     }
 
