@@ -31,6 +31,9 @@ if (duped()|dupefinished()) {reset()}
 
 if(first())
 {
+    #///// GEE, THANKS WIRE DEVS. \\\\\#
+    ToDo = table()
+
     #///// FUNCTIONS \\\\\#
     #// FEEDBACK \\#
     #[Hints the Owner of the E2.
@@ -234,7 +237,6 @@ if(first())
     GROUPS["tr",array] = array("[tr] Tank Wheels, Right: Used for tracked suspension.", vec4(100, 200, 100, 150))
 
     #// MISC \\#
-    ToDo = table()
     Selecting = ""
     Selections = table()
 
