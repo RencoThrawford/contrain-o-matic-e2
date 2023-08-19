@@ -77,6 +77,27 @@ if(first())
     }
 
     #// TO-DO \\#
+    #[Create a ToDo entry for creating an Axis.
+    Inputs:
+        E1 [ENTITY] - One of two entities
+        V1 [VECTOR] - Rotation Position For E1
+        E2 [ENTITY] - Two of two entities
+        V2 [VECTOR] - Rotation Position for E2
+        FR [NUMBER] - Friction
+        LA [VECTOR] - Local Axis
+    ]#
+    function void tdAxis(E1:entity,V1:vector,E2:entity,V2:vector,FR:number,LA:vector)
+    {
+        local TD = table()
+        TD["cn",string] = "axis"
+        TD["e1",entity] = E1
+        TD["v1",vector] = V1
+        TD["e2",entity] = E2
+        TD["v2",vector] = V2
+        TD["fr",number] = FR
+        TD["la",vector] = LA
+    }
+
     #[Creates a ToDo entry for creating a Ballsocket.
     Inputs:
         E1  [ENITTY]  - One of two Entities.
