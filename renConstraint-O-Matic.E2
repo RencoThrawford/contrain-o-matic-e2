@@ -25,6 +25,7 @@ V3 (2023-08-19):
     Added ToDo helper functions for: axis, ballsocket, elastic, rope, and weld.
     Added constraint creation loop for creating constraints!
     Added con command to start the constraining loop!
+    Added feq command to change constraining frequency.
 
 
 ///// USAGE \\\\\
@@ -253,7 +254,7 @@ if(first())
 
     #///// FINALIZE \\\\\#
     #// VERSION \\#
-    VERSION = "V2"
+    VERSION = "V3"
     setName("renConstraint-O-Matic "+VERSION)
 }
 
