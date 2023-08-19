@@ -154,6 +154,34 @@ if(first())
         TD["cl",vector] = CL
     }
 
+    #[Creates a ToDo entry for creating a Rope.
+    Inputs:
+        E1 [ENTITY] - One of two Entities.
+        V1 [VECTOR] - Rope position relative to E1.
+        E2 [ENTITY] - Two of two Entities.
+        V2 [VECTOR] - Rope position relative to E2.
+        AL [NUMBER] - Add length
+        WI [NUMBER] - Width
+        MA [STRING] - Rope material
+        RI [NUMBER] - Rigid
+        CO [VECTOR] - Color
+    ]#
+    function void tdRope(E1:entity,V1:vector,E2:entity,V2:vector,AL:number,WI:number,MA:string,RI:number,CO:vector)
+    {
+        local TD = table()
+        TD["cn",string] = "rope"
+        TD["E1",entity] = E1
+        TD["V1",vector] = V1
+        TD["E2",entity] = E2
+        TD["V2",vector] = V2
+        TD["AL",number] = AL
+        TD["WI",number] = WI
+        TD["MA",string] = MA
+        TD["RI",number] = RI
+        TD["CO",vector] = CO
+
+        ToDo:pushTable(TD)
+    }
 
     #///// INIT VARIABLES \\\\\#
     #// MANUAL \\#
