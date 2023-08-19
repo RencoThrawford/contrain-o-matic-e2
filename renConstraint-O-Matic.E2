@@ -262,6 +262,7 @@ if(first())
     MANUAL["feq",string] = "Sets the frequency of the constraining process. Default: 150. [feq <FREQUENCY>]"
     #// BUILT-IN \\#
     MANUAL["bwt",string] = "Ballsockets Tank Wheels ([tl], [tr]) to the largest Entity in the Base [b] Group."
+    MANUAL["ewb",string] = "Creates elastics from all of the Wheels ([w], [tl], [tr]) to the largest Entity in the Base [b] Group."
     MANUAL["rwb",string] = "Ropes Wheels ([w], [tl], [tr]) to the largest Entity in the base [b] Group."
     MANUAL["wb",string]  = "Welds all of the Entities in the Base [b] Group together."
 
@@ -270,7 +271,7 @@ if(first())
     COMMANDS["Basic",array] = array("Basic: ", "hel", "man", "res", "ver")
     COMMANDS["Select",array] = array("Selection: ", "clr", "grp", "sel")
     COMMANDS["Constraining",array] = array("Constraining: ", "con", "feq")
-    COMMANDS["Built-In",array] = array("Built-In: ", "bwt", "rwb", "wb")
+    COMMANDS["Built-In",array] = array("Built-In: ", "bwt", "ewb" "rwb", "wb")
 
     #// GROUPS \\#
     GROUPS = table()
@@ -522,7 +523,7 @@ event chat(Chatter:entity, Message:string, _:number)
                     else{ownerNotify("Plrease select at least one Entity in Group [b].")}
                 break
 
-                # Ballsockets all of the Wheels ([w], [tl], [tr]) to the largest Entity in the Base [b] Group.
+                # Elastics all of the Wheels ([w], [tl], [tr]) to the largest Entity in the Base [b] Group.
                 case "elasticwheelbase",
                 case "ewb",
                     if(Select["b",array]:count() > 0)
