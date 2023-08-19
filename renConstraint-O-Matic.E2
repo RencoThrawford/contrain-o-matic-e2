@@ -123,6 +123,37 @@ if(first())
         ToDo:pushTable(TD)
     }
 
+    #[Creates a ToDo entry for creating an elastic.
+    Inputs:
+        E1 [ENTITY] - One of two Entities.
+        V1 [VECTOR] - Elastic position relative to E1.
+        E2 [ENTITY] - Two of two Entities.
+        V2 [VECTOR] - Elastic position relative to E2
+        CO [NUMBER] - Constant
+        DA [NUMBER] - Damping
+        RD [NUMBER] - Relative Damping
+        MA [STRING] - Elastic Material
+        WI [NUMBER] - Width
+        ST [NUMBER] - Stretch Only
+        CL [VECTOR] - Color
+    ]#
+    function void tdElastic(E1:entity,V1:vector,E2:entity,V2:vector,CO:number,DA:number,RD:number,MA:string,WI:number,ST:number,CL:vector)
+    {
+        local TD = table()
+        TD["cn",string] = "elastic"
+        TD["e1",entity] = E1
+        TD["v1",vector] = V1
+        TD["e2",entity] = E2
+        TD["v2",vector] = V2
+        TD["co",number] = CO
+        TD["da",number] = DA
+        TD["rd",number] = RD
+        TD["ma",string] = MA
+        TD["wi",number] = WI
+        TD["st",number] = ST
+        TD["cl",vector] = CL
+    }
+
 
     #///// INIT VARIABLES \\\\\#
     #// MANUAL \\#
