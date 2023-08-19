@@ -85,17 +85,18 @@ if(first())
     }
 
     #// GENERIC \\#
-    #[Converts a group to an Array.
+    #[Finds the largest (bounding box wise) Entity in a group and outputs it
     Inputs:
-        This [TABLE] - The Group to be flattened.
-    Return:
-        [ARRAY] - The flattened Group.
+        Group [ARRAY] - The array of Entities to find the largest Entity in.
+    Output:
+        [ENTITY] - The largest Entity found.
     ]#
-    function array table:gFlatten()
+    function entity gGroupLargest(Group:array)
     {
-        local Return = array()
-        foreach(_, E:entity = This) {Return:pushEntity(E)}
-        return Return
+        local Large = noentity()
+        local Size = 0
+        foreach(_, E:entity = Group) {if(E:boxSize():length() > Size) {Large = E Size = E:boxSize():length()}}
+        return Large
     }
 
     #// TO-DO \\#
@@ -245,14 +246,15 @@ if(first())
     MANUAL["con",string] = "Begins the constraining process."
     MANUAL["feq",string] = "Sets the frequency of the constraining process. Default: 150. [feq <FREQUENCY>]"
     #// BUILT-IN \\#
-    MANUAL["wb",string] = "Welds all of the Entities in group [b] together."
+    MANUAL["wb",string]  = "Welds all of the Entities in group [b] together."
+    MANUAL["rwb",string] = "Ropes Wheels ([w], [tl], [tr]) to the largest Entity in the base [b] Group."
 
     #// COMMANDS \\#
     COMMANDS = table()
     COMMANDS["Basic",array] = array("Basic: ", "hel", "man", "res", "ver")
     COMMANDS["Select",array] = array("Selection: ", "clr", "grp", "sel")
     COMMANDS["Constraining",array] = array("Constraining: ", "con", "feq")
-    COMMANDS["Built-In",array] = array("Built-In: ", "wb")
+    COMMANDS["Built-In",array] = array("Built-In: ", "wb", "rwb")
 
     #// GROUPS \\#
     GROUPS = table()
@@ -505,6 +507,24 @@ event chat(Chatter:entity, Message:string, _:number)
                         }
                     }
                     else{ownerNotify("Please select at least two or more Entities in group [b].")}
+                break
+
+                # Ropes all of the wheels [w], [tl], [tr] to the largest base prop in [b].
+                case "ropewheelbase",
+                case "rwb",
+                    if(Select["b",array]:count() > 0)
+                    {
+                        local Base = gGroupLargest(Select["b",array])
+                        local Centre = Base:boxCenter()
+                        local Length = vec(Base:boxSize():x()/2, 0, 0)
+                        local Forward = Centre+Length
+                        local Backward = Centre-Length
+
+                        foreach(_, W:entity = Select["w",array]) {tdRope(Base,Forward,W,W:massCenterL(),0,0,"",1,vec(0)) tdRope(Base,Backward,W,W:massCenterL(),0,0,"",1,vec(0))}
+                        foreach(_, W:entity = Select["tl",array]) {tdRope(Base,Forward,W,W:massCenterL(),0,0,"",1,vec(0)) tdRope(Base,Backward,W,W:massCenterL(),0,0,"",1,vec(0))}
+                        foreach(_, W:entity = Select["tr",array]) {tdRope(Base,Forward,W,W:massCenterL(),0,0,"",1,vec(0)) tdRope(Base,Backward,W,W:massCenterL(),0,0,"",1,vec(0))}
+                    }
+                    else{ownerNotify("Please select at leat one Entity in Group [b].")}
                 break
 
                 default,
