@@ -263,7 +263,7 @@ if(first())
     #// BUILT-IN \\#
     MANUAL["bwt",string] = "Ballsockets Tank Wheels ([tl], [tr]) to the largest Entity in the Base [b] Group."
     MANUAL["rwb",string] = "Ropes Wheels ([w], [tl], [tr]) to the largest Entity in the base [b] Group."
-    MANUAL["wb",string]  = "Welds all of the Entities in group [b] together."
+    MANUAL["wb",string]  = "Welds all of the Entities in the Base [b] Group together."
 
     #// COMMANDS \\#
     COMMANDS = table()
@@ -515,7 +515,7 @@ event chat(Chatter:entity, Message:string, _:number)
                     {
                         local TDE = ToDo:count()
                         local Base = gGroupLargest(Select["b",array])
-                        foreach(_, W:entity = Select["tl",array]) {tdBallsocket(W,Base:massCenterL(),Base,vec(-180, -0.010, -0.001),vec(180, 0.001, 0.001),vec(0),1)}
+                        foreach(_, W:entity = Select["tl",array]) {tdBallsocket(W,Base:massCenterL(),Base,vec(-180, -0.001, -0.001),vec(180, 0.001, 0.001),vec(0),1)}
                         foreach(_, W:entity = Select["tr",array]) {tdBallsocket(W,Base:massCenterL(),Base,vec(-180, -0.001, -0.001),vec(180, 0.001, 0.001),vec(0),1)}
                         ownerNotify("Created: "+(ToDo:count()-TDE)+" ToDo entries!")
                     }
@@ -544,7 +544,7 @@ event chat(Chatter:entity, Message:string, _:number)
                     else{ownerNotify("Please select at least one Entity in Group [b].")}
                 break
 
-                # Ropes all of the wheels [w], [tl], [tr] to the largest base prop in [b].
+                # Ropes all of the wheels [w], [tl], [tr] to the largest Entity in the Base [b] Group..
                 case "ropewheelbase",
                 case "rwb",
                     if(Select["b",array]:count() > 0)
@@ -564,7 +564,7 @@ event chat(Chatter:entity, Message:string, _:number)
                     else{ownerNotify("Please select at leat one Entity in Group [b].")}
                 break
 
-                # Welds all of the Entities in the [b] Group to each other.
+                # Welds all of the Entities in the Group [b] to each other.
                 case "weldbase",
                 case "wb",
                     if(Selections["b",table]:count() >= 2)
