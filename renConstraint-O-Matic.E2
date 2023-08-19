@@ -286,7 +286,7 @@ elseif(clk("constraint"))
     if(ToDo:count()) {timer("constraint",CONSTRAINT_FREQUENCY)}
     else
     {
-        ownerTell("Done! Took: "+(ToDoStarted-curtime()))
+        ownerTell("Done! Took: "+(curtime()-ToDoStarted))
         if(ToDoCount < ToDoTotal) {ownerNotify("Multple constraints may have failed to create, check console.")}
         ownerBug("Constraining ended: "+curtime()+", "+ToDoCount+" operations.")
         ToDoCount=ToDoStarted,ToDoTotal = 0
