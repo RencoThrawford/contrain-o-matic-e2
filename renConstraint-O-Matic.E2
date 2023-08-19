@@ -339,16 +339,17 @@ event keyPressed(Keyer:entity, Key:string, Pressed:number, _:string)
                 {
                     local SelEntity = owner():aimEntity()
                     local SelID = SelEntity:id()
-                    local Group = Selections[Selecting,array]
+                    local Group = Selections[Selecting,table]
 
                     if(SelEntity:isValid())
                     {
                         local Add = 1
                         local Col = vec4(200, 0, 0, 200)
                         if(Group:exists(SelID)) {Group:unset(SelID) Add = 0 ownerNotify("Removed entity: "+SelID+" from Group: "+Selecting)}
-                        else{Group:insertEntity(SelID, SelEntity) ownerNotify("Added entity: "+SelID+" to Group: "+Selecting)}
+                        else{Group[SelID,entity] = SelEntity ownerNotify("Added entity: "+SelID+" to Group: "+Selecting)}
                         if(GROUPS:exists(Selecting)) {Col = GROUPS[Selecting,array][2,vector4]}
                         highlightProp(SelEntity, Col, Add)
+                        Selections[Selecting,table] = Group
                     }
                 }
             break
@@ -426,7 +427,7 @@ event chat(Chatter:entity, Message:string, _:number)
                     {
                         ownerNotify("Adding/Removing selections for group: "+Args[1,string]+".")
                         Selecting = Args[1,string]
-                        if(!Selections:exists(Selecting)) {Selections[Selecting,array] = array()}
+                        if(!Selections:exists(Selecting)) {Selections[Selecting,table] = table()}
                     }
                     else {ownerNotify("Selection stopped.") Selecting = ""}
                 break
