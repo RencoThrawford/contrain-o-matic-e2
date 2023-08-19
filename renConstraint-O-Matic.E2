@@ -230,12 +230,15 @@ if(first())
     #// CONSTRAINING \\#
     MANUAL["con",string] = "Begins the constraining process."
     MANUAL["feq",string] = "Sets the frequency of the constraining process. Default: 150. [feq <FREQUENCY>]"
+    #// BUILT-IN \\#
+    MANUAL["wb",string] = "Welds all of the Entities in group [b] together."
 
     #// COMMANDS \\#
     COMMANDS = table()
     COMMANDS["Basic",array] = array("Basic: ", "hel", "man", "res", "ver")
     COMMANDS["Select",array] = array("Selection: ", "clr", "grp", "sel")
     COMMANDS["Constraining",array] = array("Constraining: ", "con", "feq")
+    COMMANDS["Built-In",array] = array("Built-In: ", "wb")
 
     #// GROUPS \\#
     GROUPS = table()
@@ -455,6 +458,24 @@ event chat(Chatter:entity, Message:string, _:number)
                     local NewFrequency = Args[1,string]:toNumber()
                     if(NewFrequency > 10) {ownerNotify("Setting Constraint Frequency to: "+NewFrequency) CONSTRAINT_FREQUENCY=NewFrequency}
                     else{ownerNotify("Invalid input! Argument must be larger than 0!")}
+                break
+
+                #// BUILT IN SCRIPTS \\#
+                # Welds all of the Entities in the [b] Group to each other.
+                case "weldbase",
+                case "wb",
+                    if(Selections["b",array]:count() > 2)
+                    {
+                        foreach(_, W:entity = Selections["b",array])
+                        {
+                            foreach(_, W2:entity = Selections["b",array])
+                            {
+                                if(W:id() == W2:id()) {continue}
+                                else{tdWeld(W,W2,0,0)}
+                            }
+                        }
+                    }
+                    else{ownerNotify("Please select at least two or more Entities in group [b].")}
                 break
 
                 default,
