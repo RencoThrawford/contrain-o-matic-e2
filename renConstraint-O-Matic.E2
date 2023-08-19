@@ -110,7 +110,7 @@ if(first())
         FR  [VECTOR] - Friction!
         RO  [NUMBER]  - Rotate only.
     ]#
-    function void tdBallsocket(E1:entity,LO:vector,E2:entity,P1:vector,MIN:vector,MAX:vector,FR:vector,RO:number)
+    function void tdBallsocket(E1:entity,LO:vector,E2:entity,MIN:vector,MAX:vector,FR:vector,RO:number)
     {
         local TD = table()
         TD["cn",string] = "ballsocket"
