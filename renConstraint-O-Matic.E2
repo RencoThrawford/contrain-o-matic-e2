@@ -499,6 +499,7 @@ event chat(Chatter:entity, Message:string, _:number)
                 case "wb",
                     if(Selections["b",table]:count() >= 2)
                     {
+                        local TDE = ToDo:count()
                         foreach(_, W:entity = Select["b",array])
                         {
                             foreach(_, W2:entity = Select["b",array])
@@ -507,6 +508,7 @@ event chat(Chatter:entity, Message:string, _:number)
                                 else{tdWeld(W,W2,0,0)}
                             }
                         }
+                        ownerNotify("Created: "+(ToDo:count()-TDE)+" ToDo entries!")
                     }
                     else{ownerNotify("Please select at least two or more Entities in group [b].")}
                 break
@@ -516,6 +518,7 @@ event chat(Chatter:entity, Message:string, _:number)
                 case "rwb",
                     if(Select["b",array]:count() > 0)
                     {
+                        local TDE = ToDo:count()
                         local Base = gGroupLargest(Select["b",array])
                         local Centre = Base:boxCenter()
                         local Length = vec(Base:boxSize():x()/2, 0, 0)
@@ -525,6 +528,7 @@ event chat(Chatter:entity, Message:string, _:number)
                         if(Select["w",array]:count()) {foreach(_, W:entity = Select["w",array]) {tdRope(Base,Forward,W,W:massCenterL(),0,0,"",1,vec(0)) tdRope(Base,Backward,W,W:massCenterL(),0,0,"",1,vec(0))}}
                         if(Select["tl",array]:count()) {foreach(_, W:entity = Select["tl",array]) {tdRope(Base,Forward,W,W:massCenterL(),0,0,"",1,vec(0)) tdRope(Base,Backward,W,W:massCenterL(),0,0,"",1,vec(0))}}
                         if(Select["tr",array]:count()) {foreach(_, W:entity = Select["tr",array]) {tdRope(Base,Forward,W,W:massCenterL(),0,0,"",1,vec(0)) tdRope(Base,Backward,W,W:massCenterL(),0,0,"",1,vec(0))}}
+                        ownerNotify("Created: "+(ToDo:count()-TDE)+" ToDo entries!")
                     }
                     else{ownerNotify("Please select at leat one Entity in Group [b].")}
                 break
