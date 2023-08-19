@@ -96,6 +96,8 @@ if(first())
         TD["v2",vector] = V2
         TD["fr",number] = FR
         TD["la",vector] = LA
+
+        ToDo:pushTable(TD)
     }
 
     #[Creates a ToDo entry for creating a Ballsocket.
@@ -152,6 +154,8 @@ if(first())
         TD["wi",number] = WI
         TD["st",number] = ST
         TD["cl",vector] = CL
+    
+        ToDo:pushTable(TD)
     }
 
     #[Creates a ToDo entry for creating a Rope.
