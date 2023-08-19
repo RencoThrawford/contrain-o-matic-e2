@@ -101,6 +101,19 @@ if(first())
         return Large
     }
 
+    #[Gets the total mass of every Entity in a Group.
+    Inputs:
+        Group [ARRAY] - The array of Entites to get the total mass of.
+    Output:
+        [NUMBER] - Total mass
+    ]#
+    function number gGroupMass(Group:array)
+    {
+        local Mass = 0
+        foreach(_, E:entity = Group) {Mass = Mass+E:mass()}
+        return Mass
+    }
+
     #// TO-DO \\#
     #[Create a ToDo entry for creating an Axis.
     Inputs:
@@ -507,6 +520,28 @@ event chat(Chatter:entity, Message:string, _:number)
                         ownerNotify("Created: "+(ToDo:count()-TDE)+" ToDo entries!")
                     }
                     else{ownerNotify("Plrease select at least one Entity in Group [b].")}
+                break
+
+                # Ballsockets all of the Wheels ([w], [tl], [tr]) to the largest Entity in the Base [b] Group.
+                case "elasticwheelbase",
+                case "ewb",
+                    if(Select["b",array]:count() > 0)
+                    {
+                        local TDE = ToDo:count()
+                        local Base = gGroupLargest(Select["b",array])
+                        local Mass = gGroupMass(Select["b",array])
+
+                        local Constant = 50000
+                        local Damping = 5000
+                        local RDamping = 100
+
+                        if(Select["w",array]:count()) {foreach(_, W:entity = Select["w",array]) {tdElastic(Base, Base:toLocal(W:massCenter()), W, W:massCenterL(), Constant, Damping, RDamping, "", 0, 1, vec(0))}}
+                        if(Select["tl",array]:count()) {foreach(_, W:entity = Select["tl",array]) {tdElastic(Base, Base:toLocal(W:massCenter()), W, W:massCenterL(), Constant, Damping, RDamping, "", 0, 1, vec(0))}}
+                        if(Select["tr",array]:count()) {foreach(_, W:entity = Select["tr",array]) {tdElastic(Base, Base:toLocal(W:massCenter()), W, W:massCenterL(), Constant, Damping, RDamping, "", 0, 1, vec(0))}}
+
+                        ownerNotify("Created: "+(ToDo:count()-TDE)+" ToDo entries!")
+                    }
+                    else{ownerNotify("Please select at least one Entity in Group [b].")}
                 break
 
                 # Ropes all of the wheels [w], [tl], [tr] to the largest base prop in [b].
