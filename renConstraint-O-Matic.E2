@@ -520,9 +520,9 @@ event chat(Chatter:entity, Message:string, _:number)
                         local Forward = Centre+Length
                         local Backward = Centre-Length
 
-                        foreach(_, W:entity = Select["w",array]) {tdRope(Base,Forward,W,W:massCenterL(),0,0,"",1,vec(0)) tdRope(Base,Backward,W,W:massCenterL(),0,0,"",1,vec(0))}
-                        foreach(_, W:entity = Select["tl",array]) {tdRope(Base,Forward,W,W:massCenterL(),0,0,"",1,vec(0)) tdRope(Base,Backward,W,W:massCenterL(),0,0,"",1,vec(0))}
-                        foreach(_, W:entity = Select["tr",array]) {tdRope(Base,Forward,W,W:massCenterL(),0,0,"",1,vec(0)) tdRope(Base,Backward,W,W:massCenterL(),0,0,"",1,vec(0))}
+                        if(Select["w",array]:count()) {foreach(_, W:entity = Select["w",array]) {tdRope(Base,Forward,W,W:massCenterL(),0,0,"",1,vec(0)) tdRope(Base,Backward,W,W:massCenterL(),0,0,"",1,vec(0))}}
+                        if(Select["tl",array]:count()) {foreach(_, W:entity = Select["tl",array]) {tdRope(Base,Forward,W,W:massCenterL(),0,0,"",1,vec(0)) tdRope(Base,Backward,W,W:massCenterL(),0,0,"",1,vec(0))}}
+                        if(Select["tr",array]:count()) {foreach(_, W:entity = Select["tr",array]) {tdRope(Base,Forward,W,W:massCenterL(),0,0,"",1,vec(0)) tdRope(Base,Backward,W,W:massCenterL(),0,0,"",1,vec(0))}}
                     }
                     else{ownerNotify("Please select at leat one Entity in Group [b].")}
                 break
