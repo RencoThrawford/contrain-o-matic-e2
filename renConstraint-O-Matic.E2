@@ -467,9 +467,9 @@ event chat(Chatter:entity, Message:string, _:number)
                 case "wb",
                     if(Selections["b",table]:count() > 2)
                     {
-                        foreach(_, W:entity = Selections["b",array])
+                        foreach(_, W:entity = Selections["b",table])
                         {
-                            foreach(_, W2:entity = Selections["b",array])
+                            foreach(_, W2:entity = Selections["b",table])
                             {
                                 if(W:id() == W2:id()) {continue}
                                 else{tdWeld(W,W2,0,0)}
