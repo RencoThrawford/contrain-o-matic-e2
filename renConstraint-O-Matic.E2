@@ -440,6 +440,7 @@ event chat(Chatter:entity, Message:string, _:number)
                         ownerBug("Constraining started at: "+ToDoStarted)
                         timer("constraint",CONSTRAINT_FREQUENCY)
                     }
+                    else{ownerNotify("No Constraints in ToDo!")}
                 break
 
                 default,
