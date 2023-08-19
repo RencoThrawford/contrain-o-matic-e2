@@ -84,6 +84,20 @@ if(first())
         foreach(_, Prop:entity = Props) {highlightProp(Prop, Color, Add)}
     }
 
+    #// GENERIC \\#
+    #[Converts a group to an Array.
+    Inputs:
+        This [TABLE] - The Group to be flattened.
+    Return:
+        [ARRAY] - The flattened Group.
+    ]#
+    function array table:gFlatten()
+    {
+        local Return = array()
+        foreach(_, E:entity = This) {Return:pushEntity(E)}
+        return Return
+    }
+
     #// TO-DO \\#
     #[Create a ToDo entry for creating an Axis.
     Inputs:
