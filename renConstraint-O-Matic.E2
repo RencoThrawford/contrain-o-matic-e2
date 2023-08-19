@@ -1,6 +1,6 @@
 @name renConstraint-O-Matic
 @persist [VERSION]:string [COMMANDS GROUPS MANUAL]:table # Misc Global
-@persist [Selecting]:string [Selections]:table # Selections
+@persist [Selecting]:string [Select Selections]:table # Selections
 @persist [ToDoCount ToDoStarted ToDoTotal CONSTRAINT_FREQUENCY]:number [ToDo]:table # Constraining
 @model models/props_lab/reciever01a.mdl
 @trigger none
@@ -359,14 +359,20 @@ event keyPressed(Keyer:entity, Key:string, Pressed:number, _:string)
                     {
                         local Add = 1
                         local Col = vec4(200, 0, 0, 200)
-                        if(Group:exists(SelID)) {Group:unset(SelID) Add = 0 ownerNotify("Removed entity: "+SelID+" from Group: "+Selecting)}
-                        else{Group[SelID,entity] = SelEntity ownerNotify("Added entity: "+SelID+" to Group: "+Selecting)}
+                        if(Group:exists(SelID))
+                        {
+                            Group:unset(SelID)
+                            foreach(I, S:entity = Select[Selecting,array]) {if(SelID == S:id()) {Select[Selecting,array]:remove(I)}}
+                            Add = 0
+                            ownerNotify("Removed entity: "+SelID+" from Group: "+Selecting)
+                        }
+                        else{Group[SelID,entity] = SelEntity Select[Selecting,array]:pushEntity(SelEntity) ownerNotify("Added entity: "+SelID+" to Group: "+Selecting)}
                         if(GROUPS:exists(Selecting)) {Col = GROUPS[Selecting,array][2,vector4]}
                         highlightProp(SelEntity, Col, Add)
                         Selections[Selecting,table] = Group
                     }
-                }
             break
+            }
         }
     }
 }
@@ -441,7 +447,7 @@ event chat(Chatter:entity, Message:string, _:number)
                     {
                         ownerNotify("Adding/Removing selections for group: "+Args[1,string]+".")
                         Selecting = Args[1,string]
-                        if(!Selections:exists(Selecting)) {Selections[Selecting,table] = table()}
+                        if(!Selections:exists(Selecting)) {Selections[Selecting,table] = table() Select[Selecting,array] = array()}
                     }
                     else {ownerNotify("Selection stopped.") Selecting = ""}
                 break
@@ -481,9 +487,9 @@ event chat(Chatter:entity, Message:string, _:number)
                 case "wb",
                     if(Selections["b",table]:count() >= 2)
                     {
-                        foreach(_, W:entity = Selections["b",table])
+                        foreach(_, W:entity = Select["b",array])
                         {
-                            foreach(_, W2:entity = Selections["b",table])
+                            foreach(_, W2:entity = Select["b",array])
                             {
                                 if(W:id() == W2:id()) {continue}
                                 else{tdWeld(W,W2,0,0)}
