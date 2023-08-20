@@ -26,9 +26,11 @@ V3 (2023-08-19):
     Added constraint creation loop for creating constraints!
     Added con command to start the constraining loop!
     Added feq command to change constraining frequency.
-V4r (2023-08-19)
-    Added wb command, welds all Entities in the base [b] Group to each other.
-    Added rwb command, ropes all of the Wheels ([w], [tl], [tr]) to the largest Entity in the base [b] Group.
+V4 (2023-08-19)
+    Added wb command, welds all Entities in the Base [b] Group to each other.
+    Added rwb command, ropes all of the Wheels ([w], [tl], [tr]) to the largest Entity in the Base [b] Group.
+    Added bwt command, ballstockets all of the Wheels ([w], [tl], [tr]) to the largest Entity in the Base [b] Group.
+    Added ewb command, elastics all of the Wheels ([w], [tl], [tr]) to the largest Entity in the Bast [b] Group. Very basic implementation, needs a tonne of work.
 
 ///// USAGE \\\\\
 ]#
@@ -290,7 +292,7 @@ if(first())
 
     #///// FINALIZE \\\\\#
     #// VERSION \\#
-    VERSION = "V3"
+    VERSION = "V4"
     setName("renConstraint-O-Matic "+VERSION)
 }
 
