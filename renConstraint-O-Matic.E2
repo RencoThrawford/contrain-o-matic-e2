@@ -35,8 +35,21 @@ V5r (2023-08-21)
     Added Special Groups, will be used for specifying Sprockets/Idlers in tank wheel Groups and the like.
     Updated bwt to create ballsockets for Sprockets/Idlers [defined by special group in their respective wheel groups].
     Added awt command, axises all Sprockets/Idlers ([tl], [tr]) (defined by Special Group) to the largest Entity in the Base [b] Group.
+    Updated ewb to allow the User to define constant, damping, relative damping, and repetitons.
+
 
 ///// USAGE \\\\\
+// TANK \\
+To select your Baseplate run 'auto sel b', and select your Baseplate by looking at it and pressing the 'e' key.
+Now select all of the physical wheels on the left side of the Vehicle with 'auto sel tl'.
+When you've selected all of the wheels, now look and and press 't' on the Sprockets/Idlers
+Repeat this for the other size, but this time with 'auto sel tr'.
+Once you've finished selecting all the wheels, you can run 'auto sel' to stop selecting Entities.
+Now all you have to do is run the following commands:
+    awt - Axises the Idlers/Sprockets to the Baseplate.
+    bwt - Ballsockets the Roadwheels to the Baseplate and the Idlers/Sprockets.
+    rwb - Ropes all of the Roadwheels to the Baseplate.
+    ewb - Finally, this creates the elastics. You can define constant, damping, relative damping, and repetitons if required.
 ]#
 
 #///// INIT \\\\\#
@@ -296,7 +309,7 @@ if(first())
     MANUAL["awt",string] = "Axises Tank Wheel ([tl], [tr]) Special Groups to the largest Entity in the Base [b] Group."
     MANUAL["bwt",string] = "Ballsockets Tank Wheels ([tl], [tr]) to the largest Entity in the Base [b] Group."
     MANUAL["ewb",string] = "Creates elastics from all of the Wheels ([w], [tl], [tr]) to the largest Entity in the Base [b] Group. [ewb <CON> <DAN> <REL> <REP>]"
-    MANUAL["rwb",string] = "Ropes Wheels ([w], [tl], [tr]) to the largest Entity in the base [b] Group."
+    MANUAL["rwb",string] = "Ropes Wheels ([w], [tl], [tr]) to the largest Entity in the Base [b] Group."
     MANUAL["wb",string]  = "Welds all of the Entities in the Base [b] Group together."
 
     #// COMMANDS \\#
@@ -410,6 +423,7 @@ event keyPressed(Keyer:entity, Key:string, Pressed:number, _:string)
     {
         switch(Key)
         {
+            # General selection
             case "e",
                 if(Pressed & Selecting:length())
                 {
@@ -439,6 +453,7 @@ event keyPressed(Keyer:entity, Key:string, Pressed:number, _:string)
                 }
             break
 
+            # Special selection
             case "t",
                 if(Pressed & Selecting:length())
                 {
@@ -584,7 +599,7 @@ event chat(Chatter:entity, Message:string, _:number)
                         foreach(_, S:entity = Special["tr",array]) {tdAxis(S, S:massCenterL(), Base, Base:massCenterL(), 0, vec(0, 1, 0))}
                         ownerNotify("Created: "+(ToDo:count()-TDE)+" ToDo entries!")
                     }
-                    else{ownerNotify("Plrease select at least one Entity in Group [b].")}
+                    else{ownerNotify("Please select at least one Entity in Group [b].")}
                 break
 
                 # Ballsockets Tank Wheels ([tl], [tr]) to the largest Entity in the Base [b] Group.
@@ -596,19 +611,11 @@ event chat(Chatter:entity, Message:string, _:number)
                         local Base = gGroupLargest(Select["b",array])
                         foreach(_, W:entity = Select["tl",array]) {if(Special["tl",array]:gFindEntity(W)) {continue} else{tdBallsocket(W,Base:massCenterL(),Base,vec(-180, -0.001, -0.001),vec(180, 0.001, 0.001),vec(0),1)}}
                         foreach(_, W:entity = Select["tr",array]) {if(Special["tr",array]:gFindEntity(W)) {continue} else{tdBallsocket(W,Base:massCenterL(),Base,vec(-180, -0.001, -0.001),vec(180, 0.001, 0.001),vec(0),1)}}
-                        if(Special["tl",array]:count())
-                        {
-                            foreach(_, S:entity = Special["tl",array])
-                            {foreach(_, W:entity = Select["tl",array]) {if(S:id() == W:id()) {continue} else{tdBallsocket(W,W:massCenterL(),S,vec(-0.001),vec(0.001),vec(0),1)}}}
-                        }
-                        if(Special["tr",array]:count())
-                        {
-                            foreach(_, S:entity = Special["tr",array])
-                            {foreach(_, W:entity = Select["tr",array]) {if(S:id() == W:id()) {continue} else{tdBallsocket(W,W:massCenterL(),S,vec(-0.001),vec(0.001),vec(0),1)}}}
-                        }
+                        if(Special["tl",array]:count()) {foreach(_, S:entity = Special["tl",array]) {foreach(_, W:entity = Select["tl",array]) {if(S:id() == W:id()) {continue} else{tdBallsocket(W,W:massCenterL(),S,vec(-0.001),vec(0.001),vec(0),1)}}}}
+                        if(Special["tr",array]:count()) {foreach(_, S:entity = Special["tr",array]) {foreach(_, W:entity = Select["tr",array]) {if(S:id() == W:id()) {continue} else{tdBallsocket(W,W:massCenterL(),S,vec(-0.001),vec(0.001),vec(0),1)}}}}
                         ownerNotify("Created: "+(ToDo:count()-TDE)+" ToDo entries!")
                     }
-                    else{ownerNotify("Plrease select at least one Entity in Group [b].")}
+                    else{ownerNotify("Please select at least one Entity in Group [b].")}
                 break
 
                 # Elastics all of the Wheels ([w], [tl], [tr]) to the largest Entity in the Base [b] Group.
@@ -662,7 +669,7 @@ event chat(Chatter:entity, Message:string, _:number)
                         if(Select["tr",array]:count()) {foreach(_, W:entity = Select["tr",array]) {if(Special["tr",array]:gFindEntity(W)) {continue} else{tdRope(Base,Forward,W,W:massCenterL(),0,0,"",1,vec(0)) tdRope(Base,Backward,W,W:massCenterL(),0,0,"",1,vec(0))}}}
                         ownerNotify("Created: "+(ToDo:count()-TDE)+" ToDo entries!")
                     }
-                    else{ownerNotify("Please select at leat one Entity in Group [b].")}
+                    else{ownerNotify("Please select at least one Entity in Group [b].")}
                 break
 
                 # Welds all of the Entities in the Group [b] to each other.
