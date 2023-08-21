@@ -34,6 +34,7 @@ V4 (2023-08-19)
 V5r (2023-08-21)
     Added Special Groups, will be used for specifying Sprockets/Idlers in tank wheel Groups and the like.
     Updated bwt to create ballsockets for Sprockets/Idlers [defined by special group in their respective wheel groups].
+    Added awt command, axises all Sprockets/Idlers ([tl], [tr]) (defined by Special Group) to the largest Entity in the Base [b] Group.
 
 ///// USAGE \\\\\
 ]#
@@ -292,6 +293,7 @@ if(first())
     MANUAL["con",string] = "Begins the constraining process."
     MANUAL["feq",string] = "Sets the frequency of the constraining process. Default: 150. [feq <FREQUENCY>]"
     #// BUILT-IN \\#
+    MANUAL["awt",string] = "Axises Tank Wheel ([tl], [tr]) Special Groups to the largest Entity in the Base [b] Group."
     MANUAL["bwt",string] = "Ballsockets Tank Wheels ([tl], [tr]) to the largest Entity in the Base [b] Group."
     MANUAL["ewb",string] = "Creates elastics from all of the Wheels ([w], [tl], [tr]) to the largest Entity in the Base [b] Group."
     MANUAL["rwb",string] = "Ropes Wheels ([w], [tl], [tr]) to the largest Entity in the base [b] Group."
@@ -302,7 +304,7 @@ if(first())
     COMMANDS["Basic",array] = array("Basic: ", "hel", "man", "res", "ver")
     COMMANDS["Select",array] = array("Selection: ", "clr", "grp", "sel")
     COMMANDS["Constraining",array] = array("Constraining: ", "con", "feq")
-    COMMANDS["Built-In",array] = array("Built-In: ", "bwt", "ewb", "rwb", "wb")
+    COMMANDS["Built-In",array] = array("Built-In: ", "awt", "bwt", "ewb", "rwb", "wb")
 
     #// GROUPS \\#
     GROUPS = table()
@@ -571,6 +573,20 @@ event chat(Chatter:entity, Message:string, _:number)
                 break
 
                 #// BUILT IN SCRIPTS \\#
+                # Axises Sprockets/Idlers (Special Group [tl], [tr]) to the largest Entity in the Base [b] Group.
+                case "axiswheeltank",
+                case "awt",
+                    if(Select["b",array]:count() > 0)
+                    {
+                        local TDE = ToDo:count()
+                        local Base = gGroupLargest(Select["b",array])
+                        foreach(_, S:entity = Special["tl",array]) {tdAxis(S, S:massCenterL(), Base, Base:massCenterL(), 0, vec(0, 1, 0))}
+                        foreach(_, S:entity = Special["tr",array]) {tdAxis(S, S:massCenterL(), Base, Base:massCenterL(), 0, vec(0, 1, 0))}
+                        ownerNotify("Created: "+(ToDo:count()-TDE)+" ToDo entries!")
+                    }
+                    else{ownerNotify("Plrease select at least one Entity in Group [b].")}
+                break
+
                 # Ballsockets Tank Wheels ([tl], [tr]) to the largest Entity in the Base [b] Group.
                 case "ballsocketwheeltank",
                 case "bwt",
