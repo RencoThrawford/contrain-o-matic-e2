@@ -33,7 +33,7 @@ V4 (2023-08-19)
     Added ewb command, elastics all of the Wheels ([w], [tl], [tr]) to the largest Entity in the Bast [b] Group. Very basic implementation, needs a tonne of work.
 V5r (2023-08-21)
     Added Special Groups, will be used for specifying Sprockets/Idlers in tank wheel Groups and the like.
-
+    Updated bwt to create ballsockets for Sprockets/Idlers [defined by special group in their respective wheel groups].
 
 ///// USAGE \\\\\
 ]#
@@ -128,6 +128,21 @@ if(first())
         local Mass = 0
         foreach(_, E:entity = Group) {Mass = Mass+E:mass()}
         return Mass
+    }
+
+    #[Checks to see if the Entity is in an array
+    Inputs:
+        This [ARRAY]  - The array of Entities to find the entity in.
+        Find [ENTITY] - The Entity to find.
+    Output:
+        [NUMBER] - The index the Entity was found in.
+    ]#
+    function number array:gFindEntity(Find:entity)
+    {
+        local Found = 0
+        local ID = Find:id()
+        foreach(I, E:entity = This) {if(ID == E:id()) {Found = I break}}
+        return Found
     }
 
     #// TO-DO \\#
@@ -562,8 +577,18 @@ event chat(Chatter:entity, Message:string, _:number)
                     {
                         local TDE = ToDo:count()
                         local Base = gGroupLargest(Select["b",array])
-                        foreach(_, W:entity = Select["tl",array]) {tdBallsocket(W,Base:massCenterL(),Base,vec(-180, -0.001, -0.001),vec(180, 0.001, 0.001),vec(0),1)}
-                        foreach(_, W:entity = Select["tr",array]) {tdBallsocket(W,Base:massCenterL(),Base,vec(-180, -0.001, -0.001),vec(180, 0.001, 0.001),vec(0),1)}
+                        foreach(_, W:entity = Select["tl",array]) {if(Special["tl",array]:gFindEntity(W)) {continue} else{tdBallsocket(W,Base:massCenterL(),Base,vec(-180, -0.001, -0.001),vec(180, 0.001, 0.001),vec(0),1)}}
+                        foreach(_, W:entity = Select["tr",array]) {if(Special["tr",array]:gFindEntity(W)) {continue} else{tdBallsocket(W,Base:massCenterL(),Base,vec(-180, -0.001, -0.001),vec(180, 0.001, 0.001),vec(0),1)}}
+                        if(Special["tl",array]:count())
+                        {
+                            foreach(_, S:entity = Special["tl",array])
+                            {foreach(_, W:entity = Select["tl",array]) {if(S:id() == W:id()) {continue} else{tdBallsocket(W,W:massCenterL(),S,vec(-0.001),vec(0.001),vec(0),1)}}}
+                        }
+                        if(Special["tr",array]:count())
+                        {
+                            foreach(_, S:entity = Special["tr",array])
+                            {foreach(_, W:entity = Select["tr",array]) {if(S:id() == W:id()) {continue} else{tdBallsocket(W,W:massCenterL(),S,vec(-0.001),vec(0.001),vec(0),1)}}}
+                        }
                         ownerNotify("Created: "+(ToDo:count()-TDE)+" ToDo entries!")
                     }
                     else{ownerNotify("Plrease select at least one Entity in Group [b].")}
