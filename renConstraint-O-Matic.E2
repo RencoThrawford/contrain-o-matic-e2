@@ -336,7 +336,7 @@ elseif(clk("constraint"))
         ownerTell("Done! Took: "+(curtime()-ToDoStarted))
         if(ToDoCount < ToDoTotal) {ownerNotify("Multple constraints may have failed to create, check console.")}
         ownerBug("Constraining ended: "+curtime()+", "+ToDoCount+" operations.")
-        ToDoCount=ToDoStarted,ToDoTotal = 0
+        ToDoCount=ToDoStarted=ToDoTotal = 0
     }
     
     local Cur = ToDo:popTable()
