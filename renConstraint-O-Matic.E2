@@ -273,7 +273,7 @@ if(first())
     COMMANDS["Basic",array] = array("Basic: ", "hel", "man", "res", "ver")
     COMMANDS["Select",array] = array("Selection: ", "clr", "grp", "sel")
     COMMANDS["Constraining",array] = array("Constraining: ", "con", "feq")
-    COMMANDS["Built-In",array] = array("Built-In: ", "bwt", "ewb" "rwb", "wb")
+    COMMANDS["Built-In",array] = array("Built-In: ", "bwt", "ewb", "rwb", "wb")
 
     #// GROUPS \\#
     GROUPS = table()
