@@ -295,7 +295,7 @@ if(first())
     #// BUILT-IN \\#
     MANUAL["awt",string] = "Axises Tank Wheel ([tl], [tr]) Special Groups to the largest Entity in the Base [b] Group."
     MANUAL["bwt",string] = "Ballsockets Tank Wheels ([tl], [tr]) to the largest Entity in the Base [b] Group."
-    MANUAL["ewb",string] = "Creates elastics from all of the Wheels ([w], [tl], [tr]) to the largest Entity in the Base [b] Group."
+    MANUAL["ewb",string] = "Creates elastics from all of the Wheels ([w], [tl], [tr]) to the largest Entity in the Base [b] Group. [ewb <CON> <DAN> <REL> <REP>]"
     MANUAL["rwb",string] = "Ropes Wheels ([w], [tl], [tr]) to the largest Entity in the base [b] Group."
     MANUAL["wb",string]  = "Welds all of the Entities in the Base [b] Group together."
 
@@ -623,10 +623,23 @@ event chat(Chatter:entity, Message:string, _:number)
                         local Constant = 50000
                         local Damping = 5000
                         local RDamping = 100
+                        local Reps = 1
 
-                        if(Select["w",array]:count()) {foreach(_, W:entity = Select["w",array]) {tdElastic(Base, Base:toLocal(W:massCenter()), W, W:massCenterL(), Constant, Damping, RDamping, "", 0, 1, vec(0))}}
-                        if(Select["tl",array]:count()) {foreach(_, W:entity = Select["tl",array]) {if(Special["tl",array]:gFindEntity(W)) {continue} else{tdElastic(Base, Base:toLocal(W:massCenter()), W, W:massCenterL(), Constant, Damping, RDamping, "", 0, 1, vec(0))}}}
-                        if(Select["tr",array]:count()) {foreach(_, W:entity = Select["tr",array]) {if(Special["tr",array]:gFindEntity(W)) {continue} else{tdElastic(Base, Base:toLocal(W:massCenter()), W, W:massCenterL(), Constant, Damping, RDamping, "", 0, 1, vec(0))}}}
+                        if(Args[1,string] & Args[2,string] & Args[3,string])
+                        {
+                            Constant = Args[1,string]:toNumber()
+                            Damping = Args[2,string]:toNumber()
+                            RDamping = Args[3,string]:toNumber()
+                            if(Args[4,string]) {Reps = Args[4,string]:toNumber()}
+                        }
+                        elseif(Args[1,string]) {Reps = Args[1,string]:toNumber() Damping = 5000/Args[1,string]:toNumber()}                
+
+                        for (_ = 1, Reps)
+                        {
+                            if(Select["w",array]:count()) {foreach(_, W:entity = Select["w",array]) {tdElastic(Base, Base:toLocal(W:massCenter()), W, W:massCenterL(), Constant, Damping, RDamping, "", 0, 1, vec(0))}}
+                            if(Select["tl",array]:count()) {foreach(_, W:entity = Select["tl",array]) {if(Special["tl",array]:gFindEntity(W)) {continue} else{tdElastic(Base, Base:toLocal(W:massCenter()), W, W:massCenterL(), Constant, Damping, RDamping, "", 0, 1, vec(0))}}}
+                            if(Select["tr",array]:count()) {foreach(_, W:entity = Select["tr",array]) {if(Special["tr",array]:gFindEntity(W)) {continue} else{tdElastic(Base, Base:toLocal(W:massCenter()), W, W:massCenterL(), Constant, Damping, RDamping, "", 0, 1, vec(0))}}}
+                        }
 
                         ownerNotify("Created: "+(ToDo:count()-TDE)+" ToDo entries!")
                     }
