@@ -336,6 +336,7 @@ elseif(clk("constraint"))
         ownerTell("Done! Took: "+(curtime()-ToDoStarted))
         if(ToDoCount < ToDoTotal) {ownerNotify("Multple constraints may have failed to create, check console.")}
         ownerBug("Constraining ended: "+curtime()+", "+ToDoCount+" operations.")
+        soundPlay("done",2,"buttons/bell1.wav")
         ToDoCount=ToDoStarted=ToDoTotal = 0
     }
     
@@ -396,7 +397,7 @@ elseif(clk("constraint"))
         break
     }
 
-    if(!Ran) {ownerBug("Failed to make: "+Cur["cn",string])} else{ToDoCount++}
+    if(!Ran) {ownerBug("Failed to make: "+Cur["cn",string])} else{ToDoCount++ soundPlay("constraint", 2,"ambient/energy/weld1.wav")}
 }
 
 
