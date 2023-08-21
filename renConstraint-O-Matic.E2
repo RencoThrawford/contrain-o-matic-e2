@@ -618,7 +618,6 @@ event chat(Chatter:entity, Message:string, _:number)
                     {
                         local TDE = ToDo:count()
                         local Base = gGroupLargest(Select["b",array])
-                        local Mass = gGroupMass(Select["b",array])
 
                         local Constant = 50000
                         local Damping = 5000
