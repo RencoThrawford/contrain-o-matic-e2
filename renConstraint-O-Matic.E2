@@ -1,6 +1,6 @@
 @name renConstraint-O-Matic
 @persist [VERSION]:string [COMMANDS GROUPS MANUAL]:table # Misc Global
-@persist [Selecting]:string [Select Selections]:table # Selections
+@persist [Selecting]:string [Select]:table # Selections
 @persist [ToDoCount ToDoStarted ToDoTotal CONSTRAINT_FREQUENCY]:number [ToDo]:table # Constraining
 @model models/props_lab/reciever01a.mdl
 @trigger none
@@ -285,7 +285,6 @@ if(first())
 
     #// MISC \\#
     Selecting = ""
-    Selections = table()
     CONSTRAINT_FREQUENCY = 150
     ToDoCount=ToDoStarted=ToDoTotal = 0
 
@@ -382,7 +381,6 @@ event keyPressed(Keyer:entity, Key:string, Pressed:number, _:string)
                 {
                     local SelEntity = owner():aimEntity()
                     local SelID = SelEntity:id()
-                    local Group = Selections[Selecting,table]
 
                     if(SelEntity:isValid())
                     {
@@ -398,7 +396,6 @@ event keyPressed(Keyer:entity, Key:string, Pressed:number, _:string)
                         else{Group[SelID,entity] = SelEntity Select[Selecting,array]:pushEntity(SelEntity) ownerNotify("Added entity: "+SelID+" to Group: "+Selecting)}
                         if(GROUPS:exists(Selecting)) {Col = GROUPS[Selecting,array][2,vector4]}
                         highlightProp(SelEntity, Col, Add)
-                        Selections[Selecting,table] = Group
                     }
             break
             }
@@ -457,7 +454,7 @@ event chat(Chatter:entity, Message:string, _:number)
                 # Clears the specified group.
                 case "clear",
                 case "clr",
-                    if(Args:exists(1)) {highlightProps(Selections[Args[1,string],array],vec4(0),0) Selections:unset(Args[1,string]) ownerNotify("Cleared: "+Args[1,string]+"!")}
+                    if(Args:exists(1)) {highlightProps(Select[Args[1,string],array],vec4(0),0) Select:unset(Args[1,string]) ownerNotify("Cleared: "+Args[1,string]+"!")}
                     else {ownerNotify("Please specify a Group to clear!")}
                 break
 
@@ -476,7 +473,6 @@ event chat(Chatter:entity, Message:string, _:number)
                     {
                         ownerNotify("Adding/Removing selections for group: "+Args[1,string]+".")
                         Selecting = Args[1,string]
-                        if(!Selections:exists(Selecting)) {Selections[Selecting,table] = table() Select[Selecting,array] = array()}
                     }
                     else {ownerNotify("Selection stopped.") Selecting = ""}
                 break
@@ -570,7 +566,7 @@ event chat(Chatter:entity, Message:string, _:number)
                 # Welds all of the Entities in the Group [b] to each other.
                 case "weldbase",
                 case "wb",
-                    if(Selections["b",table]:count() >= 2)
+                    if(Select["b",array]:count() >= 2)
                     {
                         local TDE = ToDo:count()
                         foreach(_, W:entity = Select["b",array])
