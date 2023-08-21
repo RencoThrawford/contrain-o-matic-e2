@@ -1,6 +1,6 @@
 @name renConstraint-O-Matic
 @persist [VERSION]:string [COMMANDS GROUPS MANUAL]:table # Misc Global
-@persist [Selecting]:string [Select]:table # Selections
+@persist [Selecting]:string [Select Special]:table # Selections
 @persist [ToDoCount ToDoStarted ToDoTotal CONSTRAINT_FREQUENCY]:number [ToDo]:table # Constraining
 @model models/props_lab/reciever01a.mdl
 @trigger none
@@ -31,6 +31,9 @@ V4 (2023-08-19)
     Added rwb command, ropes all of the Wheels ([w], [tl], [tr]) to the largest Entity in the Base [b] Group.
     Added bwt command, ballstockets all of the Wheels ([w], [tl], [tr]) to the largest Entity in the Base [b] Group.
     Added ewb command, elastics all of the Wheels ([w], [tl], [tr]) to the largest Entity in the Bast [b] Group. Very basic implementation, needs a tonne of work.
+V5r (2023-08-21)
+    Added Special Groups, will be used for specifying Sprockets/Idlers in tank wheel Groups and the like.
+
 
 ///// USAGE \\\\\
 ]#
@@ -86,6 +89,17 @@ if(first())
     function void highlightProps(Props:array,Color:vector4,Add:number)
     {
         foreach(_, Prop:entity = Props) {highlightProp(Prop, Color, Add)}
+    }
+
+    #[Updates a Entities' Highlight to it's special variant.
+    Inputs:
+        Entity [ENTITY] - The Entity we will be updating a Highlight for.
+        Add    [NUMBER] - Setting or resetting the Highlight?
+    ]#
+    function void highlightSpecial(Entity:entity,Add:number)
+    {
+        if(Add) {holoModel(Entity:id(), "models/maxofs2d/cube_tool.mdl")}
+        else {holoModel(Entity:id(), Entity:model())}
     }
 
     #// GENERIC \\#
@@ -286,6 +300,7 @@ if(first())
     #// MISC \\#
     Selecting = ""
     Select = table()
+    Special = table()
     CONSTRAINT_FREQUENCY = 150
     ToDoCount=ToDoStarted=ToDoTotal = 0
 
@@ -393,6 +408,7 @@ event keyPressed(Keyer:entity, Key:string, Pressed:number, _:string)
                             if(SelID == S:id())
                             {
                                 Select[Selecting,array]:remove(I)
+                                foreach(SP, SE:entity = Special[Selecting,array]) {if(SelID == SE:id()) {Special[Selecting,array]:remove(SP) break}}
                                 Add=0
                                 ownerNotify("Removed entity: "+SelID+" from Group: "+Selecting)
                                 break
@@ -401,6 +417,32 @@ event keyPressed(Keyer:entity, Key:string, Pressed:number, _:string)
                         if(Add) {Select[Selecting,array]:pushEntity(SelEntity) ownerNotify("Added entity: "+SelID+" to Group: "+Selecting)}
                         if(GROUPS:exists(Selecting)) {Col = GROUPS[Selecting,array][2,vector4]}
                         highlightProp(SelEntity, Col, Add)
+                    }
+                }
+            break
+
+            case "t",
+                if(Pressed & Selecting:length())
+                {
+                    local SelEntity = owner():aimEntity()
+                    local SelID = SelEntity:id()
+
+                    if(SelEntity:isValid() & holoEntity(SelID):isValid())
+                    {
+                        local Add = 1
+                        
+                        foreach(I, S:entity = Special[Selecting,array])
+                        {
+                            if(SelID == S:id())
+                            {
+                                Special[Selecting,array]:remove(I)
+                                Add=0
+                                ownerNotify("Removed entity: "+SelID+" from Special Group: "+Selecting)
+                                break
+                            }
+                        }
+                        if(Add) {Special[Selecting,array]:pushEntity(SelEntity) ownerNotify("Added entity: "+SelID+" to Special Group: "+Selecting)}
+                        highlightSpecial(SelEntity, Add)
                     }
                 }
             break
@@ -459,7 +501,7 @@ event chat(Chatter:entity, Message:string, _:number)
                 # Clears the specified group.
                 case "clear",
                 case "clr",
-                    if(Args:exists(1)) {highlightProps(Select[Args[1,string],array],vec4(0),0) Select:unset(Args[1,string]) ownerNotify("Cleared: "+Args[1,string]+"!")}
+                    if(Args:exists(1)) {highlightProps(Select[Args[1,string],array],vec4(0),0) Select:unset(Args[1,string]) Special:unset(Args[1,string]) ownerNotify("Cleared: "+Args[1,string]+"!")}
                     else {ownerNotify("Please specify a Group to clear!")}
                 break
 
@@ -478,7 +520,7 @@ event chat(Chatter:entity, Message:string, _:number)
                     {
                         ownerNotify("Adding/Removing selections for group: "+Args[1,string]+".")
                         Selecting = Args[1,string]
-                        if(!Select:exists(Selecting)) {Select[Selecting, array] = array()}
+                        if(!Select:exists(Selecting)) {Select[Selecting, array] = array() Special[Selecting, array] = array()}
                     }
                     else {ownerNotify("Selection stopped.") Selecting = ""}
                 break
