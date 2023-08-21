@@ -285,6 +285,7 @@ if(first())
 
     #// MISC \\#
     Selecting = ""
+    Select = table()
     CONSTRAINT_FREQUENCY = 150
     ToDoCount=ToDoStarted=ToDoTotal = 0
 
@@ -372,7 +373,7 @@ elseif(clk("constraint"))
 #///// KEY COMMANDS \\\\\#
 event keyPressed(Keyer:entity, Key:string, Pressed:number, _:string)
 {
-    if (Keyer == owner() & !owner():isTyping() & !owner():inVehicle())
+    if(Keyer == owner() & !owner():isTyping() & !owner():inVehicle())
     {
         switch(Key)
         {
@@ -386,13 +387,18 @@ event keyPressed(Keyer:entity, Key:string, Pressed:number, _:string)
                     {
                         local Add = 1
                         local Col = vec4(200, 0, 0, 200)
-                        if(Select[Selecting,array]:exists(SelID))
+                        # Looks for the selected Entity in the Select array, removes it from the array if found.
+                        foreach(I, S:entity = Select[Selecting,array])
                         {
-                            foreach(I, S:entity = Select[Selecting,array]) {if(SelID == S:id()) {Select[Selecting,array]:remove(I)}}
-                            Add = 0
-                            ownerNotify("Removed entity: "+SelID+" from Group: "+Selecting)
+                            if(SelID == S:id())
+                            {
+                                Select[Selecting,array]:remove(I)
+                                Add=0
+                                ownerNotify("Removed entity: "+SelID+" from Group: "+Selecting)
+                                break
+                            }
                         }
-                        else{Select[Selecting,array]:pushEntity(SelEntity) ownerNotify("Added entity: "+SelID+" to Group: "+Selecting)}
+                        if(Add) {Select[Selecting,array]:pushEntity(SelEntity) ownerNotify("Added entity: "+SelID+" to Group: "+Selecting)}
                         if(GROUPS:exists(Selecting)) {Col = GROUPS[Selecting,array][2,vector4]}
                         highlightProp(SelEntity, Col, Add)
                     }
@@ -472,6 +478,7 @@ event chat(Chatter:entity, Message:string, _:number)
                     {
                         ownerNotify("Adding/Removing selections for group: "+Args[1,string]+".")
                         Selecting = Args[1,string]
+                        if(!Select:exists(Selecting)) {Select[Selecting, array] = array()}
                     }
                     else {ownerNotify("Selection stopped.") Selecting = ""}
                 break
