@@ -397,8 +397,8 @@ event keyPressed(Keyer:entity, Key:string, Pressed:number, _:string)
                         if(GROUPS:exists(Selecting)) {Col = GROUPS[Selecting,array][2,vector4]}
                         highlightProp(SelEntity, Col, Add)
                     }
+                }
             break
-            }
         }
     }
 }
