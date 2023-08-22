@@ -50,7 +50,22 @@ Now all you have to do is run the following commands:
     awt - Axises the Idlers/Sprockets to the Baseplate.
     bwt - Ballsockets the Roadwheels to the Baseplate and the Idlers/Sprockets.
     rwb - Ropes all of the Roadwheels to the Baseplate.
+    rwt - Ropes all of the Roadwheels sequentially to mimic tank tracks.
     ewb - Finally, this creates the elastics. You can define constant, damping, relative damping, and repetitons if required.
+Once you have executed all of these commands, you may finally run 'auto con' to create the constraints!
+The E2 will beep and print a message upon completion! And that's it tank suspension!
+
+// CAR \\
+To select your Baseplate run 'auto sel b', and select your Baseplate by looking at it and pressing the 'e' key.
+Now select all of the wheels on the left side of the Vehicle with 'auto sel w'.
+When you've selected all of the wheels, now look at and press 't' on the wheels you'll be using to steer.
+Now select your steering slave (Setang E2/Plate) with 'auto sel s'.
+Once you've done that, run the following commands:
+    bwt - Ballsockets the Wheels to the Baseplate and the SetAng Steering Slave
+    rwb - Ropes the Wheels to the Baseplate
+    ewb - Finally, this creates the elastics. You can define constant, damping, relative damping, and repetitons if required.
+Once you have executed all of these commands, you may finally run 'auto con' to create the constraints!
+The E2 will beep and print a message upon completion! And that's it car suspension!
 ]#
 
 #///// INIT \\\\\#
