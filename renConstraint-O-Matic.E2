@@ -380,7 +380,7 @@ if(first())
 
     #///// FINALIZE \\\\\#
     #// VERSION \\#
-    VERSION = "V4"
+    VERSION = "V5r"
     setName("renConstraint-O-Matic "+VERSION)
 }
 
@@ -700,7 +700,7 @@ event chat(Chatter:entity, Message:string, _:number)
                     else{ownerNotify("Please select at least one Entity in Group [b].")}
                 break
 
-                # Ropes all of the wheels [w], [tl], [tr] to the largest Entity in the Base [b] Group..
+                # Ropes all of the wheels ([w], [tl], [tr]) to the largest Entity in the Base [b] Group..
                 case "ropewheelbase",
                 case "rwb",
                     if(Select["b",array]:count() > 0)
@@ -720,6 +720,7 @@ event chat(Chatter:entity, Message:string, _:number)
                     else{ownerNotify("Please select at least one Entity in Group [b].")}
                 break
 
+                # Ropes all of the Roadwheels ([tl], [tr]) sequentially to mimic tank tracks.
                 case "ropewheeltank",
                 case "rwt",
                     local TDE = ToDo:count()
