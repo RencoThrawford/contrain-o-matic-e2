@@ -609,6 +609,11 @@ event chat(Chatter:entity, Message:string, _:number)
                     {
                         local TDE = ToDo:count()
                         local Base = gGroupLargest(Select["b",array])
+                        foreach(_, W:entity = Select["w",array]) {if(Special["w",array]:gFindEntity(W)) {continue} else{tdBallsocket(W,Base:massCenterL(),Base,vec(-180, -0.001, -0.001),vec(180, 0.001, 0.001),vec(0),1)}}
+                        if(Select["s",array]:count() > 0)
+                        {
+                            foreach(_,W:entity = Special["w",array]) {tdBallsocket(W,Select["s",array][1,entity]:massCenterL(),Select["s",array][1,entity],vec(-180, -0.001, -0.001),vec(180, 0.001, 0.001),vec(0),1)}
+                        }
                         foreach(_, W:entity = Select["tl",array]) {if(Special["tl",array]:gFindEntity(W)) {continue} else{tdBallsocket(W,Base:massCenterL(),Base,vec(-180, -0.001, -0.001),vec(180, 0.001, 0.001),vec(0),1)}}
                         foreach(_, W:entity = Select["tr",array]) {if(Special["tr",array]:gFindEntity(W)) {continue} else{tdBallsocket(W,Base:massCenterL(),Base,vec(-180, -0.001, -0.001),vec(180, 0.001, 0.001),vec(0),1)}}
                         if(Special["tl",array]:count()) {foreach(_, S:entity = Special["tl",array]) {foreach(_, W:entity = Select["tl",array]) {if(S:id() == W:id()) {continue} else{tdBallsocket(W,W:massCenterL(),S,vec(-0.001),vec(0.001),vec(0),1)}}}}
