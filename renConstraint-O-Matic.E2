@@ -584,7 +584,7 @@ event chat(Chatter:entity, Message:string, _:number)
                 case "feq",
                     local NewFrequency = Args[1,string]:toNumber()
                     if(NewFrequency > 10) {ownerNotify("Setting Constraint Frequency to: "+NewFrequency) CONSTRAINT_FREQUENCY=NewFrequency}
-                    else{ownerNotify("Invalid input! Argument must be larger than 0!")}
+                    else{ownerNotify("Invalid input! Argument must be larger than 10!")}
                 break
 
                 #// BUILT IN SCRIPTS \\#
