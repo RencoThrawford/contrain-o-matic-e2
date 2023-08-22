@@ -31,11 +31,12 @@ V4 (2023-08-19)
     Added rwb command, ropes all of the Wheels ([w], [tl], [tr]) to the largest Entity in the Base [b] Group.
     Added bwt command, ballstockets all of the Wheels ([w], [tl], [tr]) to the largest Entity in the Base [b] Group.
     Added ewb command, elastics all of the Wheels ([w], [tl], [tr]) to the largest Entity in the Bast [b] Group. Very basic implementation, needs a tonne of work.
-V5r (2023-08-21)
+V5r (2023-08-22)
     Added Special Groups, will be used for specifying Sprockets/Idlers in tank wheel Groups and the like.
     Updated bwt to create ballsockets for Sprockets/Idlers [defined by special group in their respective wheel groups].
     Added awt command, axises all Sprockets/Idlers ([tl], [tr]) (defined by Special Group) to the largest Entity in the Base [b] Group.
     Updated ewb to allow the User to define constant, damping, relative damping, and repetitons.
+    Added rwt command, ropes Roadwheels ([tl], [tr]) sequentially to mimic tank tracks.
 
 
 ///// USAGE \\\\\
@@ -157,6 +158,32 @@ if(first())
         local ID = Find:id()
         foreach(I, E:entity = This) {if(ID == E:id()) {Found = I break}}
         return Found
+    }
+
+    #[Sorts an array of Entities by their x position.
+    Inputs:
+        This [ARRAY] - The array of Entities to sort.
+    Output:
+        [ENTITY] - An array of sorted Entities.
+    ]#
+    function array array:gSortY()
+    {
+        local Clone = This:clone()
+        local Sort = array()
+        local Y = array()
+        foreach(I, E:entity = Clone) {Y[I,number] = E:pos():y()}
+        for(_=1, Y:count())
+        {
+            if(Y:count() >=0)
+            {
+                local Index = Y:minIndex()
+                Y:remove(Index)
+                Sort:pushEntity(Clone[Index,entity])
+                Clone:remove(Index)
+            }
+            else{break}
+        }
+        return Sort
     }
 
     #// TO-DO \\#
@@ -310,6 +337,7 @@ if(first())
     MANUAL["bwt",string] = "Ballsockets Tank Wheels ([tl], [tr]) to the largest Entity in the Base [b] Group."
     MANUAL["ewb",string] = "Creates elastics from all of the Wheels ([w], [tl], [tr]) to the largest Entity in the Base [b] Group. [ewb <CON> <DAN> <REL> <REP>]"
     MANUAL["rwb",string] = "Ropes Wheels ([w], [tl], [tr]) to the largest Entity in the Base [b] Group."
+    MANUAL["rwt",string] = "Ropes Roadwheels ([tl], [tr]) sequentially to mimic tank tracks."
     MANUAL["wb",string]  = "Welds all of the Entities in the Base [b] Group together."
 
     #// COMMANDS \\#
@@ -317,7 +345,7 @@ if(first())
     COMMANDS["Basic",array] = array("Basic: ", "hel", "man", "res", "ver")
     COMMANDS["Select",array] = array("Selection: ", "clr", "grp", "sel")
     COMMANDS["Constraining",array] = array("Constraining: ", "con", "feq")
-    COMMANDS["Built-In",array] = array("Built-In: ", "awt", "bwt", "ewb", "rwb", "wb")
+    COMMANDS["Built-In",array] = array("Built-In: ", "awt", "bwt", "ewb", "rwb", "rwt", "wb")
 
     #// GROUPS \\#
     GROUPS = table()
@@ -675,6 +703,29 @@ event chat(Chatter:entity, Message:string, _:number)
                         ownerNotify("Created: "+(ToDo:count()-TDE)+" ToDo entries!")
                     }
                     else{ownerNotify("Please select at least one Entity in Group [b].")}
+                break
+
+                case "ropewheeltank",
+                case "rwt",
+                    local TDE = ToDo:count()
+                    if(Select["tl",array]:count())
+                    {
+                        local NS = array()
+                        foreach(_, W:entity = Select["tl",array]) {if(Special["tl",array]:gFindEntity(W)) {continue} else{NS:pushEntity(W)}}
+                        local Sort = NS:gSortY()
+                        foreach(I, W:entity = Sort) {local NE = Sort[I+1,entity] if(NE:isValid()) {print("roped") tdRope(W,W:massCenterL(),NE,NE:massCenterL(),0,0,"",0,vec(0))}}
+                    }
+                    if(Select["tr",array]:count())
+                    {
+                        local NS = array()
+                        foreach(_, W:entity = Select["tr",array]) {if(Special["tr",array]:gFindEntity(W)) {continue} else{NS:pushEntity(W)}}
+                        print("sorting")
+                        local Sort = NS:gSortY()
+                        print("sorted")
+                        print(Sort:count())
+                        foreach(I, W:entity = Sort) {local NE = Sort[I+1,entity] if(NE:isValid()) {print("roped") tdRope(W,W:massCenterL(),NE,NE:massCenterL(),0,0,"",0,vec(0))}}
+                    }
+                    ownerNotify("Created: "+(ToDo:count()-TDE)+" ToDo entries!")
                 break
 
                 # Welds all of the Entities in the Group [b] to each other.
